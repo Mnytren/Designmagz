@@ -67,15 +67,30 @@
   var lastFocus = null;
   var isOpen = false;
 
+  /* data-full names a bigger file for the viewer than the page itself needs. */
+  function sourceFor(img) {
+    return img.getAttribute('data-full') || img.currentSrc || img.src;
+  }
+
+  /* A very tall image (a presentation board, say) would shrink to an unreadable
+     strip if fitted to the screen, so it is shown at reading width and scrolls. */
+  function isTall(img) {
+    var w = img.naturalWidth || +img.getAttribute('width') || 0;
+    var h = img.naturalHeight || +img.getAttribute('height') || 0;
+    return w > 0 && h > 2 * w;
+  }
+
   function preload(i) {
     var img = images[i];
-    if (img) new Image().src = img.currentSrc || img.src;
+    if (img) new Image().src = sourceFor(img);
   }
 
   function show(i) {
     index = (i + images.length) % images.length;
     var img = images[index];
-    full.src = img.currentSrc || img.src;
+    box.classList.toggle('is-tall', isTall(img));
+    stage.scrollTop = 0;
+    full.src = sourceFor(img);
     full.alt = img.alt || '';
     caption.textContent = captionFor(img);
     counter.textContent = single ? '' : (index + 1) + ' / ' + images.length;

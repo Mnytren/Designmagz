@@ -950,6 +950,18 @@ h1.font-display,
   transition: transform 0.3s var(--ease-spring);
 }
 .lightbox.is-open .lightbox-img { transform: scale(1); }
+
+/* Very tall images (set by lightbox.js): reading width, and the stage scrolls. */
+.lightbox.is-tall .lightbox-stage {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-items: flex-start;
+}
+.lightbox.is-tall .lightbox-figure { max-height: none; }
+.lightbox.is-tall .lightbox-img {
+  max-height: none;
+  width: min(100%, 1100px);
+}
 .lightbox-caption {
   margin: 0;
   max-width: 62ch;

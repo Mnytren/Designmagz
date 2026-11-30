@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magmark – Guided AI brand builder · Product design case study</title>
+  <meta name="description" content="How I turned a shelved logo generator into a guided AI brand builder for small businesses: user journey, trade-offs, design rationale and final screens." />
+  <meta name="keywords" content="product design case study, ux design, ai logo generator, guided onboarding, brand identity, visual identity, small business branding, user journey map, design rationale, design trade-offs" />
+  <link rel="canonical" href="https://www.designmagz.dev/magmark" />
+  <meta name="author" content="Magnus Nytrøen" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MAGZ | Magnus Nytrøen" />
+  <meta property="og:title" content="Magmark – Guided AI brand builder · Product design case study" />
+  <meta property="og:description" content="How I turned a shelved logo generator into a guided AI brand builder for small businesses: user journey, trade-offs, design rationale and final screens." />
+  <meta property="og:url" content="https://www.designmagz.dev/magmark" />
+  <meta property="og:image" content="https://www.designmagz.dev/assets/magmark/magmark-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Magmark’s results screen on desktop and mobile, showing six logo suggestions for a law firm" />
+  <meta property="og:locale" content="en" />
+  <meta property="article:author" content="Magnus Nytrøen" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Magmark – Guided AI brand builder · Product design case study" />
+  <meta name="twitter:description" content="How I turned a shelved logo generator into a guided AI brand builder for small businesses: user journey, trade-offs, design rationale and final screens." />
+  <meta name="twitter:image" content="https://www.designmagz.dev/assets/magmark/magmark-og.jpg" />
+  <meta name="twitter:image:alt" content="Magmark’s results screen on desktop and mobile, showing six logo suggestions for a law firm" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest-deep': '#172412',
+            'forest': '#276F27',
+            'moss': '#499A16',
+            'lime': '#8ECA3C',
+            'acid': '#B8DC12',
+            'cream': '#F4F1EB',
+          },
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-forest-deep antialiased">
+
+  <!-- ============ NAV ============ -->
+  <header class="sticky top-0 z-40 bg-forest-deep/85 backdrop-blur-md text-cream grain">
+    <nav class="max-w-6xl mx-auto px-6 md:px-10 py-6 flex items-center justify-between relative z-10">
+      <a href="/" class="flex items-center gap-3 quiet-link" aria-label="MAGZ home">
+        <svg viewBox="0 0 660.46 481.69" class="h-7 w-auto" fill="currentColor" aria-hidden="true">
+          <circle cx="387.12" cy="28.61" r="28.61"/>
+          <path d="M660.46,5v471.69c0,2.76-2.24,5-5,5h-114.21c-2.76,0-5-2.24-5-5V184.25c0-5.57-7.72-6.97-9.68-1.76l-111.15,221.73c-.73,1.95-2.6,3.24-4.68,3.24h-47.95c-2.09,0-3.95-1.3-4.68-3.25l-110.43-221.56c-1.95-5.22-9.69-3.82-9.69,1.75v292.29c0,2.76-2.23,5-5,5H5.01c-4.1,0-6.46-4.65-4.02-7.94l112.79-152.49H5.01c-4.1,0-6.46-4.65-4.02-7.94l112.79-152.49H5.01c-4.1,0-6.46-4.66-4.02-7.95L113.78,0h169.11c2.1,0,3.97,1.31,4.69,3.27l94.46,182.63c1.62,4.41,7.85,4.41,9.48,0L486.66,3.26c.72-1.96,2.59-3.26,4.68-3.26h164.12c2.76,0,5,2.24,5,5Z"/>
+        </svg>
+        <span class="font-display text-xl tracking-wide">MAGZ</span>
+      </a>
+      <div class="hidden md:flex items-center gap-10 eyebrow">
+        <a href="work" class="quiet-link text-acid" aria-current="page">Work</a>
+        <a href="practice" class="quiet-link">About</a>
+        <a href="blog" class="quiet-link">Blog</a>
+        <a href="#contact" class="quiet-link">Contact</a>
+      </div>
+      <button id="menu-toggle" type="button" class="md:hidden relative z-10 w-8 h-8 flex flex-col justify-center items-center gap-[6px]" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <span class="burger-line burger-line-1 block w-6 h-[1.5px] bg-cream"></span>
+        <span class="burger-line burger-line-2 block w-6 h-[1.5px] bg-cream"></span>
+        <span class="burger-line burger-line-3 block w-6 h-[1.5px] bg-cream"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div id="mobile-menu" class="md:hidden bg-forest-deep text-cream grain">
+    <nav class="h-full flex flex-col justify-center px-8 gap-2 relative z-10">
+      <a href="work" class="font-display text-4xl py-3 quiet-link text-acid">Work</a>
+      <a href="practice" class="font-display text-4xl py-3 quiet-link">About</a>
+      <a href="blog" class="font-display text-4xl py-3 quiet-link">Blog</a>
+      <a href="#contact" class="font-display text-4xl py-3 quiet-link">Contact</a>
+    </nav>
+  </div>
+
+  <!-- The page stays in MAGZ colours; Magmark's own orange only appears inside the
+       images, so it reads as the studio presenting a product. Copy and image plan:
+       "Magmark — Case Study (Ready to Publish) and Design Rationale", part 1. -->
+  <main>
+
+  <!-- ============ PROJECT HERO ============ -->
+  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
+    <div class="stars"></div>
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-10 pb-10 md:pt-12 md:pb-12 relative z-10">
+      <a href="work" class="quiet-link eyebrow text-cream/60 inline-flex items-center gap-2 reveal">
+        <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> All work
+      </a>
+      <p class="eyebrow text-acid mt-5 reveal" style="transition-delay: 80ms;">Selected work &middot; Product design</p>
+      <h1 class="font-display text-4xl md:text-6xl leading-[1.1] mt-4 max-w-3xl reveal" style="transition-delay: 160ms;">
+        Magmark.
+      </h1>
+      <p class="mt-4 max-w-2xl text-cream/90 text-lg md:text-xl font-display leading-snug reveal" style="transition-delay: 220ms;">
+        A guided brand builder for small businesses. Helping people create a logo, choose colours, and establish a simple brand foundation.
+      </p>
+
+      <!-- Project facts close the hero, so the essentials are known before the work. -->
+      <dl class="mt-8 md:mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 reveal" style="transition-delay: 300ms;">
+        <div>
+          <dt class="eyebrow text-cream/60">Role</dt>
+          <dd class="mt-2 text-cream/90">Product Designer (Concept, UX, UI &amp; Design System)</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-cream/60">Type</dt>
+          <dd class="mt-2 text-cream/90">Independent product concept, based on an earlier 1881 initiative</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-cream/60">Year</dt>
+          <dd class="mt-2 text-cream/90">2025&ndash;2026</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-cream/60">Status</dt>
+          <dd class="mt-2 text-cream/90">Concept. Not built yet.</dd>
+        </div>
+        <div class="col-span-2 lg:col-span-1">
+          <dt class="eyebrow text-cream/60">Focus</dt>
+          <dd class="mt-2 text-cream/90">AI-assisted brand creation, logo generation, visual identity, guided decision-making</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ IMAGE 1 + 01 CONTEXT ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-12 pb-24 md:pt-14 md:pb-32">
+      <!-- Image 1: the hero, loaded first. Every other image waits for the scroll. -->
+      <figure class="reveal">
+        <img src="assets/magmark/01-hero.webp"
+             srcset="assets/magmark/01-hero-1200.webp 1200w, assets/magmark/01-hero.webp 2400w"
+             sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+             alt="Magmark’s results screen on desktop and mobile, showing six logo suggestions for a law firm"
+             width="2400" height="1500" fetchpriority="high" decoding="async"
+             class="w-full rounded-2xl shadow-forest" />
+      </figure>
+
+      <!-- The opening reads like a story, not a template: one text column, the heading
+           sits above its text, no numbered labels. Personal text from Magnus. Keep
+           the wording exactly as written. -->
+      <div class="max-w-2xl mt-20 md:mt-28 reveal">
+        <h2 class="font-display text-3xl md:text-4xl leading-tight">Summary</h2>
+        <div class="mt-6 space-y-6 text-lg md:text-[19px] leading-[1.75] text-forest-deep/80">
+          <p class="text-xl md:text-2xl leading-snug text-forest-deep">Magmark takes an earlier in-house concept developed for 1881 and stretches it even further. The goal behind the concept was to help newly registered businesses generate a simple temporary logo for use in their company listings. Businesses without a visual identity could get a slightly stronger visual presence while getting started.</p>
+          <p>This case explores how an idea could evolve into a standalone AI-powered logo generation experience. It gives entrepreneurs and small businesses the opportunity to create a basic visual identity, or just a logo, in minutes. I do understand the struggle of starting out with something small, because I have been there myself. And I still kind of feel like I am.</p>
+
+          <!-- Breathing point: the three things to take away, before the text goes on. -->
+          <aside class="!my-12 bg-forest-deep text-cream rounded-2xl p-7 md:p-9 relative overflow-hidden grain" aria-label="Magmark at a glance">
+            <p class="eyebrow text-acid relative z-10">Magmark at a glance</p>
+            <ul class="mt-5 space-y-3 relative z-10 text-cream/85 text-base md:text-[17px] leading-relaxed">
+              <li class="flex gap-4"><span class="eyebrow text-cream/40 pt-1 shrink-0 w-6">01</span><span>Started as a concept at 1881</span></li>
+              <li class="flex gap-4"><span class="eyebrow text-cream/40 pt-1 shrink-0 w-6">02</span><span>Built for businesses without a visual identity</span></li>
+              <li class="flex gap-4"><span class="eyebrow text-cream/40 pt-1 shrink-0 w-6">03</span><span>Designed as a starting point, not a replacement for designers</span></li>
+            </ul>
+          </aside>
+
+          <!-- The key sentence is lifted out of the paragraph as a quote; the words are unchanged. -->
+          <p>I also want to make this crystal clear, because the thought keeps crossing my mind too:</p>
+          <blockquote class="!my-10 border-l-4 border-acid pl-6 md:pl-8">
+            <p class="font-display text-2xl md:text-[1.9rem] leading-snug text-forest-deep">The intention is not to replace professional designers or strategic brand development.</p>
+          </blockquote>
+          <p>I want Magmark to be a starting point for businesses that need a quick, temporary, or low-cost branding solution. While this can speed up the creation process, strong brands are still built through great strategy, research, and professional design expertise.</p>
+          <p>Another thing I want to say, and that has been a key observation, is that while AI can generate logo variations in seconds, quantity does not equal quality. Many AI-generated logos rely on decorative effects and other generic details that make everything feel washed out and soulless. I want to go back to fundamentals: legible typography, clear hierarchy, recognizable symbolism, and simplicity.</p>
+
+          <!-- The observation, made easy to scan. -->
+          <aside class="!my-12 rounded-2xl border border-forest-deep/15 p-7 md:p-9" aria-label="My observation">
+            <p class="eyebrow text-forest">My observation</p>
+            <p class="mt-4 text-forest-deep/80">One thing I keep seeing with AI-generated logos:</p>
+            <p class="mt-4 font-display text-xl md:text-2xl leading-snug text-forest-deep">Decorative effects. Generic symbols. Endless variations.</p>
+            <p class="mt-4 font-display text-xl md:text-2xl leading-snug text-forest-deep">More quantity.<br />Not always more quality.</p>
+          </aside>
+
+          <p>I want logos that are defined by clarity, recognition, and consistency. Magmark explores how AI might support that, not replace absolutely everything. 😊</p>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mt-20 md:mt-28 reveal">
+        <h2 class="font-display text-3xl md:text-4xl leading-tight">Why it started</h2>
+        <div class="mt-6 space-y-6 text-lg md:text-[19px] leading-[1.75] text-forest-deep/80">
+          <p class="text-xl md:text-2xl leading-snug text-forest-deep">Designed for businesses that are just getting started.</p>
+          <p>Many businesses need a kickstart with a simple logo long before they can fully invest in a full visual identity. Most AI tools can generate endless variations in seconds, but quantity does not always equal quality.</p>
+        </div>
+      </div>
+
+      <!-- The original 1881 work breaks out of the text column: the wireframes on the
+           left, the presentation board beside them. The board is very tall, so it shows
+           its top in a frame the height of the wireframes; the lightbox shows all of it,
+           scrollable (see .lightbox.is-tall in styles.css). -->
+      <figure class="mt-12 md:mt-16 reveal">
+        <div class="grid md:grid-cols-12 gap-4 md:gap-8">
+          <img src="assets/magmark/00-original-1881-concept.webp"
+               srcset="assets/magmark/00-original-1881-concept-1000.webp 1000w, assets/magmark/00-original-1881-concept.webp 1600w"
+               sizes="(min-width: 1152px) 428px, (min-width: 768px) calc(42vw - 50px), calc(100vw - 48px)"
+               alt="Two wireframes of the original 1881 Logo Generator: pick an industry, see the usual symbols, fonts and colours for it, enter the company name, adjust symbol, colours, font and layout, preview the logo and download it as SVG, PNG or JPG"
+               width="1600" height="1983" loading="lazy" decoding="async"
+               class="md:col-span-5 w-full rounded-2xl border border-forest-deep/10" />
+          <div class="md:col-span-7 relative overflow-hidden rounded-2xl border border-forest-deep/10 bg-white aspect-[4/5] md:aspect-auto">
+            <img src="assets/magmark/00-original-1881-board-1100.webp"
+                 srcset="assets/magmark/00-original-1881-board-1100.webp 1100w, assets/magmark/00-original-1881-board.webp 2000w"
+                 sizes="(min-width: 1152px) 612px, (min-width: 768px) calc(58vw - 50px), calc(100vw - 48px)"
+                 data-full="assets/magmark/00-original-1881-board.webp"
+                 alt="Presentation board for the original 1881 logo generator: the generator form, six steps from choosing an industry to downloading, a list of open-licence icon libraries, and logo presets with example logos for 21 industries"
+                 width="2000" height="6578" loading="lazy" decoding="async"
+                 class="absolute inset-x-0 top-0 w-full" />
+            <!-- Fade at the cut, so the frame reads as "there is more". -->
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-forest-deep/85 text-cream text-xs md:text-sm font-medium px-4 py-1.5 whitespace-nowrap" aria-hidden="true">Open the full board</span>
+          </div>
+        </div>
+        <figcaption class="grid md:grid-cols-12 gap-4 md:gap-8 mt-6 md:mt-8">
+          <span class="md:col-span-5 block">
+            <span class="block text-sm md:text-[15px] text-forest-deep/65">Original 1881 concept from 2025.</span>
+            <span class="block mt-4 text-xl md:text-2xl leading-snug text-forest-deep">The idea was simple:<br />Give businesses design guidance before generating a logo.</span>
+          </span>
+          <span class="md:col-span-7 block text-lg md:text-[19px] leading-[1.75] text-forest-deep/80">This earlier concept explored industry-tailored presets and a guided flow from setup to download. Magmark kept that structure and context, while replacing the dense form controls with a calmer, more visual experience.</span>
+        </figcaption>
+      </figure>
+
+      <div class="max-w-2xl mt-12 md:mt-16 reveal">
+        <div class="space-y-6 text-lg md:text-[19px] leading-[1.75] text-forest-deep/80">
+          <p>Magmark grew from an internal concept I designed at 1881 in 2025 to help newly registered businesses generate temporary logos for their company listings – within the “1881 Min Bedrift” user interface. After a few rounds with the leadership in the company, the project was deprioritized, mostly because their argument was that external AI tools ‘could do it for the businesses’. I still wanted to continue exploring the project on my own.</p>
+          <p>Similar to what I mentioned in the summary: I want businesses to have a better starting point. I do not want this to replace designers, but to help people get moving with something clear, simple, and usable while they build their business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 PROBLEM ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
+      <div>
+        <!-- Personal text from Magnus. Keep the wording exactly as written. -->
+        <div class="max-w-2xl reveal">
+          <h2 class="font-display text-3xl md:text-4xl leading-tight">Problem</h2>
+          <div class="mt-6 space-y-6 text-lg md:text-[19px] leading-[1.75] text-forest-deep/80">
+            <p class="text-xl md:text-2xl leading-snug text-forest-deep">Most people don’t’ know where to start. I know I didn’t.</p>
+            <p>Many business owners know they need a logo, but not necessarily what makes a good one. It can be difficult to be met by a blank prompt and asked to describe a visual identity or visual direction they haven’t had time to think about.</p>
+          </div>
+          <!-- A visual stop in the middle of the section: the closing sentence, lifted
+               out as a quote with the words unchanged. Same style as the Summary quote. -->
+          <blockquote class="mt-10 border-l-4 border-acid pl-6 md:pl-8">
+            <p class="font-display text-2xl md:text-[1.9rem] leading-snug text-forest-deep">It’s very difficult to know what to ask for, and even harder to know whether the result is any good at all.</p>
+          </blockquote>
+        </div>
+
+        <figure class="mt-16 md:mt-24 reveal">
+          <img src="assets/magmark/02-website-without-a-logo.webp"
+               srcset="assets/magmark/02-website-without-a-logo-1200.webp 1200w, assets/magmark/02-website-without-a-logo.webp 2400w"
+               sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+               alt="A website header for Berg &amp; Holm Law with an empty, dashed logo slot"
+               width="2400" height="1350" loading="lazy" decoding="async"
+               class="w-full rounded-2xl border border-forest-deep/10" />
+          <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Without a logo, a business looks anonymous online.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 SUCCESS CRITERIA ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
+      <!-- Personal text from Magnus. Keep the wording exactly as written. -->
+      <div class="max-w-2xl reveal">
+        <h2 class="font-display text-3xl md:text-4xl leading-tight">Success criteria</h2>
+        <div class="mt-6 space-y-6 text-lg md:text-[19px] leading-[1.75] text-forest-deep/80">
+          <p class="text-xl md:text-2xl leading-snug text-forest-deep">Less effort. And more confidence.</p>
+          <p>I wanted the solution to:</p>
+        </div>
+      </div>
+
+      <!-- The criteria as a row of numbered principles across the full width, marked
+           by a rule on top rather than another box style. -->
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10 md:mt-12">
+        <li class="border-t-2 border-forest-deep pt-5 reveal">
+          <span class="eyebrow text-forest" aria-hidden="true">01</span>
+          <p class="mt-3 font-display text-lg md:text-xl leading-snug text-forest-deep">Help people create a logo without feeling overwhelmed</p>
+        </li>
+        <li class="border-t-2 border-forest-deep pt-5 reveal" style="transition-delay: 80ms;">
+          <span class="eyebrow text-forest" aria-hidden="true">02</span>
+          <p class="mt-3 font-display text-lg md:text-xl leading-snug text-forest-deep">Give people more confidence in the final result</p>
+        </li>
+        <li class="border-t-2 border-forest-deep pt-5 reveal" style="transition-delay: 160ms;">
+          <span class="eyebrow text-forest" aria-hidden="true">03</span>
+          <p class="mt-3 font-display text-lg md:text-xl leading-snug text-forest-deep">Everything gathered in one place: logo, colours, typography, and exportable files</p>
+        </li>
+        <li class="border-t-2 border-forest-deep pt-5 reveal" style="transition-delay: 240ms;">
+          <span class="eyebrow text-forest" aria-hidden="true">04</span>
+          <p class="mt-3 font-display text-lg md:text-xl leading-snug text-forest-deep">Create a basic visual identity people would actually feel comfortable using</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 04 CONSTRAINTS ============ -->
+  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
+      <h2 class="eyebrow text-acid reveal">Constraints</h2>
+
+      <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-10 md:mt-12">
+        <li class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal">
+          <h3 class="font-display text-xl">Licence-safe by design.</h3>
+          <p class="text-cream/75 mt-2 text-[15px]">Symbols come from open-licence icon libraries and fonts from Google Fonts.</p>
+        </li>
+        <li class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal" style="transition-delay: 80ms;">
+          <h3 class="font-display text-xl">A shared symbol library.</h3>
+          <p class="text-cream/75 mt-2 text-[15px]">Two businesses in the same industry can end up with the same symbol.</p>
+        </li>
+        <li class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal" style="transition-delay: 160ms;">
+          <h3 class="font-display text-xl">The name is never drawn by the AI.</h3>
+          <p class="text-cream/75 mt-2 text-[15px]">It is set as real type, so it is always spelled correctly.</p>
+        </li>
+        <li class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal">
+          <h3 class="font-display text-xl">Every generation costs money to run.</h3>
+          <p class="text-cream/75 mt-2 text-[15px]">Regenerating can’t be unlimited.</p>
+        </li>
+        <li class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal" style="transition-delay: 80ms;">
+          <h3 class="font-display text-xl">Ownership is not simple.</h3>
+          <p class="text-cream/75 mt-2 text-[15px]">Purely AI-generated artwork may have limited copyright protection, so the product has to say plainly what the owner gets.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 05 RESEARCH BASIS ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
+      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+        <div class="md:col-span-5 reveal">
+          <p class="eyebrow text-forest">Research basis</p>
+          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Built from observation, not interviews.</h2>
+        </div>
+        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+          <p>
+            The user journey and assumptions are based on observations from my work with
+            small businesses on their online presence at 1881, plus desk research on AI logo
+            tools, rather than formal user research. The journey follows a small business
+            owner with limited design experience through six stages, from discovering the
+            product to downloading a logo, and marks every assumption.
+          </p>
+          <p>
+            It pointed to one stage nobody had designed for: comparing concepts. That is
+            where owners have to judge design quality without the vocabulary to do it.
+          </p>
+        </div>
+      </div>
+
+      <figure class="mt-14 md:mt-16 reveal">
+        <img src="assets/magmark/03-user-journey-map.webp"
+             srcset="assets/magmark/03-user-journey-map-1200.webp 1200w, assets/magmark/03-user-journey-map.webp 2400w"
+             sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+             alt="Journey map with six stages: discover, explore, generate, compare, refine and download"
+             width="2400" height="1474" loading="lazy" decoding="async"
+             class="w-full rounded-2xl border border-forest-deep/10" />
+        <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Six stages from discovery to download. Stages 3–5 are the design focus.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 06 VERSION 1 ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
+      <div class="pt-16 md:pt-20 border-t border-forest-deep/15">
+        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+          <div class="md:col-span-5 reveal">
+            <p class="eyebrow text-forest">Version 1</p>
+            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">The industry decides.</h2>
+          </div>
+          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <p>
+              Version 1 was the internal concept at 1881, and it had no AI. The owner picked
+              an industry, and a designer-curated package (20 industries, each with its own
+              symbols, colours and fonts) limited every choice, so nobody could end up with an
+              off-brand result. The flow ran on a single screen, with the form on the left and
+              a live preview on the right. Wireframes came before visual design.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 md:gap-6 mt-14 md:mt-16">
+          <figure class="reveal">
+            <img src="assets/magmark/04-version-1.webp"
+                 srcset="assets/magmark/04-version-1-1200.webp 1200w, assets/magmark/04-version-1.webp 2400w"
+                 sizes="(min-width: 1152px) 524px, (min-width: 768px) calc(50vw - 52px), calc(100vw - 48px)"
+                 alt="Low-fidelity wireframes of version 1 with an industry picker and a live preview"
+                 width="2400" height="1500" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Version 1: industry first, one screen, form on the left and preview on the right.</figcaption>
+          </figure>
+          <figure class="reveal" style="transition-delay: 120ms;">
+            <img src="assets/magmark/05-version-1-ui.webp"
+                 srcset="assets/magmark/05-version-1-ui-1200.webp 1200w, assets/magmark/05-version-1-ui.webp 2400w"
+                 sizes="(min-width: 1152px) 524px, (min-width: 768px) calc(50vw - 52px), calc(100vw - 48px)"
+                 alt="Version 1 interface with industry style package, customisation options and logo preview"
+                 width="2400" height="1500" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Version 1 had no AI. Every option came from a curated industry package.</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-10 md:gap-16 mt-14 md:mt-16">
+          <div class="md:col-start-6 md:col-span-7 max-w-xl text-forest-deep/80 reveal">
+            <p>
+              Then generative AI changed the question. Once free tools could produce a logo in
+              seconds, a curated generator without AI was hard to justify, and version 1 was
+              deprioritised. The question for Magmark became: what does guidance add when
+              generating is no longer the hard part?
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 ONBOARDING ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
+      <div class="pt-16 md:pt-20 border-t border-forest-deep/15">
+        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+          <div class="md:col-span-5 reveal">
+            <p class="eyebrow text-forest">Onboarding</p>
+            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Guide first, generate second.</h2>
+          </div>
+          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <p>
+              Version 1 lost to a blank text box. For Magmark I had to decide how a small
+              business owner should start: with a prompt, with a template, or with a few
+              guided questions. I chose the guided brand builder. AI does the generating, but
+              the owner never faces an empty field.
+            </p>
+          </div>
+        </div>
+
+        <!-- Three ways in -->
+        <div class="grid md:grid-cols-12 gap-6 md:gap-16 mt-16 md:mt-20">
+          <h3 class="md:col-span-5 font-display text-2xl leading-tight reveal">Three ways in</h3>
+          <ul class="md:col-span-7 max-w-xl space-y-4 pl-5 list-disc marker:text-forest text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <li><strong class="text-forest-deep">Prompt-first.</strong> One text box, then AI. It is fast and open, but it asks for the one thing these users lack: words for what they want. It would also make Magmark the same as every free tool.</li>
+            <li><strong class="text-forest-deep">Template-first.</strong> Pick an industry, then pick a ready-made logo. It is safe and instant, and it is essentially version 1, which is the version that lost.</li>
+            <li><strong class="text-forest-deep">Guided brand builder.</strong> Three short questions: your industry, your business name, and how the business should feel. Answers are plain words and pictures, and AI generates inside a designer-curated industry package.</li>
+          </ul>
+        </div>
+
+        <figure class="mt-14 md:mt-16 reveal">
+          <img src="assets/magmark/06-three-ways-in.webp"
+               srcset="assets/magmark/06-three-ways-in-1200.webp 1200w, assets/magmark/06-three-ways-in.webp 2400w"
+               sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+               alt="Three onboarding options side by side, with the guided brand builder marked as chosen"
+               width="2400" height="1458" loading="lazy" decoding="async"
+               class="w-full rounded-2xl border border-forest-deep/10" />
+          <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Prompt-first, template-first and guided. Only guided met both requirements and stood apart from free AI tools.</figcaption>
+        </figure>
+
+        <!-- Why guided won -->
+        <div class="grid md:grid-cols-12 gap-6 md:gap-16 mt-16 md:mt-20">
+          <h3 class="md:col-span-5 font-display text-2xl leading-tight reveal">Why guided won</h3>
+          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <p>
+              It was the only option that kept both promises from version 1 and still stood
+              apart from free AI tools. Results stay on-brand, because every answer maps to a
+              curated package of symbols, colours and fonts. And nobody needs design
+              vocabulary to get there. It also gives a reason to choose Magmark over a free
+              tool: the guidance is the product, and the AI is the engine.
+            </p>
+            <p>
+              The other two options were not thrown away. Their strengths became side doors.
+              Owners who already know what they want can write freely (prompt-first). Owners
+              in a hurry can skip straight to results (template-first speed).
+            </p>
+          </div>
+        </div>
+
+        <figure class="mt-14 md:mt-16 reveal">
+          <img src="assets/magmark/07-user-flow.webp"
+               srcset="assets/magmark/07-user-flow-1200.webp 1200w, assets/magmark/07-user-flow.webp 2400w"
+               sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+               alt="Flow diagram from landing page to download, with skip paths and loops back"
+               width="2400" height="1280" loading="lazy" decoding="async"
+               class="w-full rounded-2xl border border-forest-deep/10" />
+          <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Only industry and name are required. Every other step can be skipped.</figcaption>
+        </figure>
+
+        <!-- The problems it is designed to solve -->
+        <div class="grid md:grid-cols-12 gap-6 md:gap-16 mt-16 md:mt-20">
+          <h3 class="md:col-span-5 font-display text-2xl leading-tight reveal">The problems it is designed to solve</h3>
+          <div class="md:col-span-7 max-w-xl text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <ul class="space-y-4 pl-5 list-disc marker:text-forest">
+              <li><em class="text-forest-deep">“I don’t know what to ask for.”</em> Every question is about something the owner already knows: their trade, their name, their customers.</li>
+              <li><em class="text-forest-deep">“Will it look generic?”</em> Results are steered by the owner’s own answers, not by an average of every logo.</li>
+              <li><em class="text-forest-deep">“Why did it give me this?”</em> Each concept says which answer shaped it, so an AI result becomes something the owner can reason about.</li>
+            </ul>
+            <p class="mt-6 text-[15px] italic text-forest-deep/65">These are hypotheses drawn from the journey map, not quotes from users.</p>
+          </div>
+        </div>
+
+        <!-- What it cost, what could fail, what would change the decision -->
+        <div class="grid md:grid-cols-3 gap-6 mt-16 md:mt-20">
+          <div class="bg-[#FBF8F0] border border-forest-deep/15 rounded-2xl p-6 md:p-7 reveal">
+            <h3 class="font-display text-xl">What I gave up</h3>
+            <ul class="mt-4 space-y-3 text-[15px] text-forest-deep/80">
+              <li><strong class="text-forest-deep">Speed to the first result.</strong> Guided has one step more than templates. I kept it to three questions, each skippable.</li>
+              <li><strong class="text-forest-deep">Creative freedom for owners with a clear idea.</strong> The curated packages limit them. The free-text door eases this, but it is not the main path.</li>
+              <li><strong class="text-forest-deep">Simplicity to build.</strong> It needs AI generation and a way to turn answers into prompts, where templates needed neither.</li>
+            </ul>
+          </div>
+          <div class="bg-[#FBF8F0] border border-forest-deep/15 rounded-2xl p-6 md:p-7 reveal" style="transition-delay: 80ms;">
+            <h3 class="font-display text-xl">What could still go wrong</h3>
+            <ul class="mt-4 space-y-3 pl-5 list-disc marker:text-forest text-[15px] text-forest-deep/80">
+              <li>If the feeling words don’t visibly change the results, guided is just a slower template.</li>
+              <li>The extra step could lose people before they see anything.</li>
+              <li>Owners with strong ideas could feel boxed in and leave for a free tool.</li>
+            </ul>
+          </div>
+          <div class="bg-[#FBF8F0] border border-forest-deep/15 rounded-2xl p-6 md:p-7 reveal" style="transition-delay: 160ms;">
+            <h3 class="font-display text-xl">What would make me change course</h3>
+            <p class="mt-4 text-[15px] text-forest-deep/80">
+              Guided has to earn its extra step. The next step is a prototype test of guided
+              against template-first. If owners are not clearly more confident in their
+              result, or most of them skip the questions, template-first with AI variations
+              is the honest choice, and I would switch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 THE DESIGN ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
+      <div class="pt-16 md:pt-20 border-t border-forest-deep/15">
+        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+          <div class="md:col-span-5 reveal">
+            <p class="eyebrow text-forest">The design</p>
+            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Seven screens, one conversation.</h2>
+          </div>
+          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <p>
+              The guided brand builder runs as seven screens in Magmark’s own visual identity,
+              on desktop and mobile. On desktop the form sits on the left and context on the
+              right, as in version 1. The example business, Berg &amp; Holm Law, is fictional.
+            </p>
+          </div>
+        </div>
+
+        <!-- Screen 1 -->
+        <article class="mt-16 md:mt-24">
+          <h3 class="font-display text-2xl md:text-3xl reveal">1 &middot; Industry and name</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/08-screen-1-industry-and-name.webp"
+                 srcset="assets/magmark/08-screen-1-industry-and-name-1200.webp 1200w, assets/magmark/08-screen-1-industry-and-name.webp 2560w"
+                 sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+                 alt="Screen asking what industry the business is in, with law firm selected and a style package preview"
+                 width="2560" height="1960" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Industry first: the one question every owner can answer.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 grid md:grid-cols-12 gap-8 md:gap-10 text-forest-deep/80 reveal">
+            <div class="md:col-span-3">
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Tell Magmark what kind of business this is, without having to describe a style.</dd>
+            </div>
+            <div class="md:col-span-5">
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">Every owner can name their industry instantly, and it loads a curated style package before any AI is involved. The business name sits on the same screen, because it is the only other required input. The right-hand panel shows the style package and the business’s website header with an empty logo slot, so the reason to continue is visible.</dd>
+            </div>
+            <div class="md:col-span-4">
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>Industry search</li>
+                  <li>8 common industries as icon tiles with a selected state</li>
+                  <li>A link to all 20 industries</li>
+                  <li>A required name field with a spelling reminder</li>
+                  <li>An optional tagline</li>
+                  <li>A style package preview (symbols, colours, fonts)</li>
+                  <li>A website header preview with an empty logo slot</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Screen 2 -->
+        <article class="mt-20 md:mt-28">
+          <h3 class="font-display text-2xl md:text-3xl reveal">2 &middot; Brand personality</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/09-screen-2-brand-personality.webp"
+                 srcset="assets/magmark/09-screen-2-brand-personality-1200.webp 1200w, assets/magmark/09-screen-2-brand-personality.webp 2560w"
+                 sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+                 alt="Screen asking how customers should experience the business, with trustworthy and classic selected"
+                 width="2560" height="1800" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Plain words instead of design vocabulary.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 grid md:grid-cols-12 gap-8 md:gap-10 text-forest-deep/80 reveal">
+            <div class="md:col-span-3">
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Say how the business should feel, in words they already use.</dd>
+            </div>
+            <div class="md:col-span-5">
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">One question per screen keeps each decision small. Plain words replace design vocabulary: “trustworthy” instead of “serif”. The right panel shows how each answer will shape the result, which sets up the “because you chose” labels later. Skipping is offered twice, once per question and once for all of them, because the guided path should never be slower than it needs to be.</dd>
+            </div>
+            <div class="md:col-span-4">
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>“Question 1 of 3” with a progress bar</li>
+                  <li>10 word chips that can be toggled (up to 3)</li>
+                  <li>A live counter</li>
+                  <li>A preview of the next two questions</li>
+                  <li>“Skip” and “Skip to the logos”</li>
+                  <li>A running summary of the answers</li>
+                  <li>An explanation of what each answer does</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Screens 3 and 4 are two halves of one moment (submit, then wait), so they sit
+             side by side: a shorter scroll, and the results screen after them gets the room. -->
+        <div class="mt-20 md:mt-28 grid md:grid-cols-2 gap-20 md:gap-12">
+        <!-- Screen 3 -->
+        <article>
+          <h3 class="font-display text-2xl md:text-3xl reveal">3 &middot; Optional description</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/10-screen-3-optional-description.webp"
+                 srcset="assets/magmark/10-screen-3-optional-description-1200.webp 1200w, assets/magmark/10-screen-3-optional-description.webp 2560w"
+                 sizes="(min-width: 1152px) 512px, (min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
+                 alt="Screen summarising the answers in one sentence, with an optional text field"
+                 width="2560" height="1880" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">The answers become one sentence the owner can check.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 space-y-6 text-forest-deep/80 reveal">
+            <div class="md:col-span-3">
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Add anything the questions missed, or move on.</dd>
+            </div>
+            <div class="md:col-span-5">
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">The answers are turned into one plain sentence first, so the owner can check that Magmark understood them before writing anything. The text field is clearly optional and comes with starter ideas, because a blank box is exactly what stalls this user group. This is where owners with their own idea get their way in (the prompt-first strength).</dd>
+            </div>
+            <div class="md:col-span-4">
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>A summary sentence with “Change your answers”</li>
+                  <li>An optional text area with help text and a character counter</li>
+                  <li>Idea tags that add text</li>
+                  <li>One main button, “Make logos”</li>
+                  <li>An explanation of what happens next, including what Magmark does if the text contradicts an answer</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Screen 4 -->
+        <article>
+          <h3 class="font-display text-2xl md:text-3xl reveal">4 &middot; Generating</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/11-screen-4-generating.webp"
+                 srcset="assets/magmark/11-screen-4-generating-1200.webp 1200w, assets/magmark/11-screen-4-generating.webp 2560w"
+                 sizes="(min-width: 1152px) 512px, (min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
+                 alt="Progress screen with two of six logo suggestions ready"
+                 width="2560" height="1800" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">The wait broken into steps, with results arriving early.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 space-y-6 text-forest-deep/80 reveal">
+            <div class="md:col-span-3">
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Know that something is happening, and that nothing is lost.</dd>
+            </div>
+            <div class="md:col-span-5">
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">Instead of a spinner, the wait is broken into the steps the system takes, in plain words. Concepts appear as soon as they are ready, so the first result comes early. The owner is told their answers are saved, so going back feels safe.</dd>
+            </div>
+            <div class="md:col-span-4">
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>A progress bar with “2 of 6 ready”</li>
+                  <li>A step list with done, in-progress and pending states (each with a word as well as a colour)</li>
+                  <li>Results that fill in as they arrive, with placeholders for the rest</li>
+                  <li>A reassurance note</li>
+                  <li>“Cancel and change answers”</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        </div>
+
+        <!-- Screen 5: the turning point of the flow, given extra room. -->
+        <article class="mt-24 md:mt-40">
+          <h3 class="font-display text-2xl md:text-3xl reveal">5 &middot; Results and comparison</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/12-screen-5-results.webp"
+                 srcset="assets/magmark/12-screen-5-results-1200.webp 1200w, assets/magmark/12-screen-5-results.webp 2560w"
+                 sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+                 alt="Six logo suggestions with reason labels and a comparison panel showing two favourites in use"
+                 width="2560" height="2140" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Every concept says which answer shaped it.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 grid md:grid-cols-12 gap-8 md:gap-10 text-forest-deep/80 reveal">
+            <div class="md:col-span-3">
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Find the logo that fits, and feel sure about it.</dd>
+            </div>
+            <div class="md:col-span-5">
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">Every concept says which answer shaped it. This turns AI output into something the owner can reason about rather than a lottery. Comparing happens beside the results, not on a separate page, and favourites are shown where the logo will actually be used: the website header, an app icon, a small size and one colour. Checks are written in plain language and point out problems honestly, so the owner chooses with their eyes open. When nothing fits, the three ways forward are on the same screen, so the owner is never stuck.</dd>
+            </div>
+            <div class="md:col-span-4">
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>Six concept cards with the same layout: a heart in the corner of the preview for comparing, a reason label, “More like this” and “Use this one”, which goes straight to refining</li>
+                  <li>A summary of the answers with “Change your answers”</li>
+                  <li>A “None of them fit?” bar with three actions</li>
+                  <li>A comparison panel grouped into website, app icon and small size, one colour, and good and warning checks, with “Add another suggestion”</li>
+                  <li>“Choose” for each option</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Screens 6 and 7: refine, then download. Side by side like 3 and 4, with the
+             notes stacked under each screen. -->
+        <div class="mt-20 md:mt-28 grid md:grid-cols-2 gap-20 md:gap-12">
+        <!-- Screen 6 -->
+        <article>
+          <h3 class="font-display text-2xl md:text-3xl reveal">6 &middot; Refine</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/13-screen-6-refine.webp"
+                 srcset="assets/magmark/13-screen-6-refine-1200.webp 1200w, assets/magmark/13-screen-6-refine.webp 2560w"
+                 sizes="(min-width: 1152px) 512px, (min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
+                 alt="Refine screen with the chosen logo in navy and brass, colour options, and the logo shown on a website header, profile picture and business card"
+                 width="2560" height="1902" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Every change stays inside the package and can be undone.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 space-y-6 text-forest-deep/80 reveal">
+            <div>
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Make the logo their own without breaking it.</dd>
+            </div>
+            <div>
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">The journey map flagged a fear of ruining a good design, so every change here is safe and can be undone. Colours, fonts, layouts and symbols all come from the same industry package, so the logo keeps its professional look whatever the owner picks. Undo, redo and “Back to the original” are always in view, next to a count of the changes made. The logo updates live on a website header, a profile picture and a business card. The checks from comparison carry over with real numbers: brass on white passes at 4.8:1, but brass on navy is only 2.8:1, so the symbol turns white on dark backgrounds without the owner having to know why.</dd>
+            </div>
+            <div>
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>A large preview of the chosen logo</li>
+                  <li>Undo, redo, a change count and “Back to the original”</li>
+                  <li>Tabs for colours, font, layout and symbol, with the package options as cards and the original marked</li>
+                  <li>The logo on a website header, a profile picture and a business card</li>
+                  <li>Readability and contrast checks</li>
+                  <li>“Download logo”</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Screen 7 -->
+        <article>
+          <h3 class="font-display text-2xl md:text-3xl reveal">7 &middot; Download</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/14-screen-7-download.webp"
+                 srcset="assets/magmark/14-screen-7-download-1200.webp 1200w, assets/magmark/14-screen-7-download.webp 2560w"
+                 sizes="(min-width: 1152px) 512px, (min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
+                 alt="Download screen with the final logo, six files named by use and a note on what the owner can do with the logo"
+                 width="2560" height="1926" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">Files named by where they’ll be used, not by format.</figcaption>
+          </figure>
+          <dl class="screen-notes mt-8 md:mt-10 space-y-6 text-forest-deep/80 reveal">
+            <div>
+              <dt class="eyebrow text-forest">User goal</dt>
+              <dd class="mt-3">Get files that work everywhere, and know what they can do with them.</dd>
+            </div>
+            <div>
+              <dt class="eyebrow text-forest">Design rationale</dt>
+              <dd class="mt-3">Confusing file formats and unclear ownership were the biggest pains at the end of the journey. Files are named by where they will be used, not by format: website, social media profile picture, print, one colour, browser tab icon, and a colours and fonts sheet for whoever builds the website. One button downloads everything. The rights note says plainly what the owner can do and doesn’t promise more than an AI tool can: similar logos can exist, so it suggests a trademark check before registering.</dd>
+            </div>
+            <div>
+              <dt class="eyebrow text-forest">Key UI elements</dt>
+              <dd class="mt-3">
+                <ul class="space-y-2 pl-5 list-disc marker:text-forest text-[15px]">
+                  <li>A confirmation with the final logo and a summary of the choices</li>
+                  <li>“Download all files”</li>
+                  <li>Six files named by use, each with its own download button</li>
+                  <li>A “What you can do with your logo” panel with a “Before you register it” note</li>
+                  <li>“Back to refine”</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </article>
+        </div>
+
+        <!-- On mobile -->
+        <article class="mt-20 md:mt-28">
+          <h3 class="font-display text-2xl md:text-3xl reveal">On mobile</h3>
+          <figure class="mt-6 md:mt-8 reveal">
+            <img src="assets/magmark/15-mobile.webp"
+                 srcset="assets/magmark/15-mobile-1200.webp 1200w, assets/magmark/15-mobile.webp 2400w"
+                 sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+                 alt="Eight mobile screens of the Magmark flow side by side, from industry to download"
+                 width="2400" height="1060" loading="lazy" decoding="async"
+                 class="w-full rounded-2xl border border-forest-deep/10" />
+            <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">On mobile, comparing gets its own screen.</figcaption>
+          </figure>
+          <div class="grid md:grid-cols-12 gap-10 md:gap-16 mt-8 md:mt-10">
+            <p class="md:col-start-6 md:col-span-7 max-w-xl text-forest-deep/80 reveal">
+              The same flow runs as eight screens. Comparing moves to its own screen, opened
+              from a tray at the bottom of the results, because side-by-side doesn’t fit beside
+              the results on a phone. Side panels shrink to a single line or move under the
+              main content, and the main action sits in a bar at the bottom of the screen.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ITERATIONS ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
+      <div class="pt-16 md:pt-20 border-t border-forest-deep/15">
+        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+          <div class="md:col-span-5 reveal">
+            <p class="eyebrow text-forest">Iterations</p>
+            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">One signal per state.</h2>
+          </div>
+          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <p>Laying all the screens side by side showed where the results screen got loud or inconsistent. Most of the changes came from there.</p>
+            <ul class="space-y-4 pl-5 list-disc marker:text-forest">
+              <li><strong class="font-semibold text-forest-deep">One signal per state.</strong> The heart sat next to “More like this” and competed with the actions, and the orange border meant both “favourite” and “chosen”. The heart moved to the corner of the preview and got bigger, and a filled heart is now the only sign that a logo is being compared.</li>
+              <li><strong class="font-semibold text-forest-deep">A state that led nowhere.</strong> I tried “Using this one”, so owners could mark a choice and keep browsing. It left them without a way forward, so I dropped it. “Use this one” goes straight to refining, and Refine has “Back to suggestions”.</li>
+              <li><strong class="font-semibold text-forest-deep">The same layout on every card.</strong> One card had its own buttons, which made the grid uneven. All six now follow the same order: preview, reason, “More like this”, “Use this one”.</li>
+              <li><strong class="font-semibold text-forest-deep">Desktop and mobile in step.</strong> Labels, the tagline, check wording and the comparison panel now match. Desktop took the grouped comparison cards from mobile.</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="mt-14 md:mt-16 reveal">
+          <img src="assets/magmark/16-results-iteration.webp"
+               srcset="assets/magmark/16-results-iteration-1200.webp 1200w, assets/magmark/16-results-iteration.webp 2400w"
+               sizes="(min-width: 1152px) 1072px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
+               alt="Results cards before and after: orange borders and hearts beside the buttons replaced by a filled heart in the corner, with the same layout on every card"
+               width="2400" height="1500" loading="lazy" decoding="async"
+               class="w-full rounded-2xl border border-forest-deep/10" />
+          <figcaption class="mt-4 text-sm md:text-[15px] text-forest-deep/65">One signal per state, and the same layout on every card.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCESSIBILITY ============ -->
+  <!-- The second dark band: a scene change between the screens and the reflection.
+       Dark bands hold the ground rules (constraints, accessibility); the story and the
+       screens stay on cream. Items use the same top-rule pattern as Success criteria. -->
+  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
+      <h2 class="eyebrow text-acid reveal">Accessibility considerations</h2>
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10 md:mt-12">
+        <li class="border-t-2 border-cream/25 pt-5 font-display text-lg md:text-xl leading-snug reveal">Sufficient contrast ratios</li>
+        <li class="border-t-2 border-cream/25 pt-5 font-display text-lg md:text-xl leading-snug reveal" style="transition-delay: 80ms;">Keyboard navigation</li>
+        <li class="border-t-2 border-cream/25 pt-5 font-display text-lg md:text-xl leading-snug reveal" style="transition-delay: 160ms;">Clear form labels</li>
+        <li class="border-t-2 border-cream/25 pt-5 font-display text-lg md:text-xl leading-snug reveal" style="transition-delay: 240ms;">Readable logo previews</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 10 LESSONS LEARNED + REFERENCES ============ -->
+  <section class="bg-cream">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
+      <div>
+        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+          <div class="md:col-span-5 reveal">
+            <p class="eyebrow text-forest">Lessons learned</p>
+            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">The value moved from generating to guiding.</h2>
+          </div>
+          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <p>Version 1 assumed that predefined industry packages would provide enough value on their own.</p>
+            <p>As generative AI became widely available, the differentiation shifted from creating the logo itself to the quality of the guidance around it.</p>
+            <p>This led Magmark to focus on onboarding, curation and confidence-building rather than on pure generation.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6 md:gap-16 mt-16 md:mt-20">
+          <h3 class="md:col-span-5 font-display text-2xl leading-tight reveal">References</h3>
+          <ul class="md:col-span-7 max-w-xl space-y-4 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
+            <li>
+              Renderforest:
+              <a href="https://www.renderforest.com/blog/will-my-ai-logo-be-unique" target="_blank" rel="noopener" class="quiet-link font-medium text-forest-deep underline decoration-forest-deep/30 underline-offset-4">Will My AI Logo Be Unique?<span aria-hidden="true"> &#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            </li>
+            <li>
+              TechRadar:
+              <a href="https://www.techradar.com/pro/small-business-owners-have-significant-creative-control-from-start-to-finish-vistaprint-reveals-the-thinking-behind-its-new-ai-logo-maker-service-and-how-to-stand-out-in-the-crowd" target="_blank" rel="noopener" class="quiet-link font-medium text-forest-deep underline decoration-forest-deep/30 underline-offset-4">VistaPrint on its AI logo maker<span aria-hidden="true"> &#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            </li>
+            <li>
+              Bloomberg Law:
+              <a href="https://news.bloomberglaw.com/us-law-week/ai-generated-logos-require-careful-steps-to-protect-ip-rights" target="_blank" rel="noopener" class="quiet-link font-medium text-forest-deep underline decoration-forest-deep/30 underline-offset-4">AI-Generated Logos Require Careful Steps to Protect IP Rights<span aria-hidden="true"> &#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Next steps closes the case. Personal text from Magnus. Keep the wording exactly as written. -->
+      <div class="grid md:grid-cols-12 gap-6 md:gap-16 mt-16 md:mt-20 pt-16 md:pt-20 border-t border-forest-deep/15">
+        <h2 class="md:col-span-5 font-display text-3xl md:text-4xl leading-tight reveal">Next steps</h2>
+        <p class="md:col-span-7 max-w-xl text-forest-deep/80 reveal" style="transition-delay: 120ms;">Magmark is an ongoing exploration built on design assumptions. I plan to test the flow itself with real users, such as business owners, just to validate whether the selection logic, live preview, and download section lower hesitation and make choosing a logo feel effortless.</p>
+      </div>
+
+      <div class="mt-16 md:mt-20 text-center reveal">
+        <a href="work" class="btn-field inline-flex items-center gap-2.5 bg-forest-deep text-cream font-medium px-8 py-4 rounded-full">
+          <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> Back to all work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <footer id="contact" class="bg-forest-deep text-cream relative overflow-hidden grain">
+    <div class="stars"></div>
+    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-24 pb-12 md:pt-32 relative z-10">
+      <div class="md:grid md:grid-cols-12 md:gap-12 md:items-center">
+        <div class="md:col-span-7 reveal">
+          <p class="eyebrow text-acid">Contact</p>
+          <h2 class="font-display text-4xl md:text-6xl mt-4 leading-tight">Send me a field note.</h2>
+          <p class="mt-8 text-cream/75 max-w-xl leading-[1.8]">
+            Feel free to say hello. I love hearing about ideas, products, experiments,
+            side projects, the weather and so on.
+          </p>
+          <a href="mailto:magnusny90@gmail.com" class="btn-field inline-block mt-10 bg-cream text-forest-deep font-medium px-8 py-4 rounded-full">
+            Say hello
+          </a>
+        </div>
+        <div class="md:col-span-5 mt-14 md:mt-0 reveal" style="transition-delay: 150ms;">
+          <img src="assets/magnus-hero-illustration.webp" alt="Traced illustration of Magnus in a green cap and green jacket, smiling over his shoulder"
+               class="w-full max-w-sm mx-auto md:max-w-none" width="1600" height="1236" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <div class="mt-24 md:mt-32 pt-8 border-t border-cream/15 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 660.46 481.69" class="h-5 w-auto" fill="currentColor" aria-hidden="true">
+            <circle cx="387.12" cy="28.61" r="28.61"/>
+            <path d="M660.46,5v471.69c0,2.76-2.24,5-5,5h-114.21c-2.76,0-5-2.24-5-5V184.25c0-5.57-7.72-6.97-9.68-1.76l-111.15,221.73c-.73,1.95-2.6,3.24-4.68,3.24h-47.95c-2.09,0-3.95-1.3-4.68-3.25l-110.43-221.56c-1.95-5.22-9.69-3.82-9.69,1.75v292.29c0,2.76-2.23,5-5,5H5.01c-4.1,0-6.46-4.65-4.02-7.94l112.79-152.49H5.01c-4.1,0-6.46-4.65-4.02-7.94l112.79-152.49H5.01c-4.1,0-6.46-4.66-4.02-7.95L113.78,0h169.11c2.1,0,3.97,1.31,4.69,3.27l94.46,182.63c1.62,4.41,7.85,4.41,9.48,0L486.66,3.26c.72-1.96,2.59-3.26,4.68-3.26h164.12c2.76,0,5,2.24,5,5Z"/>
+          </svg>
+          <span class="font-display text-lg">MAGZ</span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+          <nav class="flex items-center gap-5" aria-label="Social media">
+            <a href="https://www.instagram.com/designmagz" target="_blank" rel="noopener" aria-label="Instagram" class="quiet-link text-cream/80"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="https://www.linkedin.com/in/magnus-nytroen" target="_blank" rel="noopener" aria-label="LinkedIn" class="quiet-link text-cream/80"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+          </nav>
+          <a href="magz-design-system" class="quiet-link eyebrow text-cream/40">Design System &#8599;</a>
+          <p class="eyebrow text-cream/40">Oslo &middot; Tynset, Norway &middot; 62.28&deg;N</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function setMenuOpen(open) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('is-open', open);
+      document.body.classList.toggle('overflow-hidden', open);
+    }
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+  </script>
+  <script src="lightbox.js" defer></script>
+</body>
+</html>
