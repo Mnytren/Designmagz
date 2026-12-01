@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case study template | MAGZ</title>
+  <!-- Working template, not a public page. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { 'forest-deep': '#172412', 'forest': '#276F27', 'moss': '#499A16', 'lime': '#8ECA3C', 'acid': '#B8DC12', 'cream': '#F4F1EB' },
+      fontFamily: { serif: ['"DM Serif Display"', 'Georgia', 'serif'], sans: ['"DM Sans"', 'system-ui', 'sans-serif'] },
+    } } };
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    /* Template only: stands in for an image until the real one is added. */
+    .case-placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(23, 36, 18, 0.07); border: 1.5px dashed #276F27; text-align: center; padding: 24px;
+    }
+  </style>
+</head>
+<body class="case-page text-forest-deep antialiased">
+<!--
+  CASE STUDY TEMPLATE: main projects on designmagz.dev
+  Source: Figma, Designmagz › "Case study — mal" (node 1246-59) and
+  "Regler – hovedprosjekter" (node 1246-186). Styles: styles.css › CASE STUDY TEMPLATE.
+
+  How to use: copy a work-*.html page for the <head>, nav, mobile menu, footer
+  and scripts, then build <main> from the blocks below, in this order.
+
+  Rules
+  · Fixed top: label "Selected work · [discipline]", H1 ending with a full stop,
+    one-sentence subtitle. Five metadata fields, always in this order:
+    Role · Context · Year · Deliverables · Status. Then the full-bleed hero and At a glance.
+  · Every chapter is numbered. 01 Context and 02 My role always come first,
+    Reflection always last. The chapters in between are project-specific.
+  · Headings are short statements ending with a full stop. Kicker above: "NN · Name".
+  · Images: showcase full bleed (1440): 1-up 1440 × 810, 2-up 720 × 720,
+    3-up 480 × 480, no gaps. Screens and diagrams at content width (1200) with an
+    italic caption. Use .case-bleed--natural when cropping would cut content.
+  · No "coming soon". What does not exist yet stays out until it is ready.
+  · Depth (research, constraints, iterations, accessibility) goes in as H3
+    subsections (.case-sub) inside a chapter, never as separate unnumbered sections.
+  · Statement (optional): one dark full-width section, at most once per case,
+    only when a long case needs a pause, for its most important point. Never decoration.
+  · Fixed bottom: Next project → and Back to all work, before the global contact block.
+  · Lightbox (lightbox.js) only for detail images worth enlarging: spreads, icon
+    sheets, cards, screens. Add data-no-zoom to the hero, covers and overview images.
+  · Background: <body class="case-page"> gives Case / Background / Default (cream).
+    When the project's own colours clash with cream (cool blues, as in 1881 Søke),
+    add case-bg-neutral for Paper White, or case-bg-framed for Paper White inside
+    the 1440 frame and cream outside it. One background per case; dark sections
+    (Intro, Statement, Next project) are always Deep Forest.
+  · Accent: kickers and small labels use --case-accent (Forest Green). A case may
+    set its own main colour in <head>: .case-page { --case-accent: #0077CC; }, only
+    if it has 4.5:1 contrast against the background. Dark sections keep lime.
+
+  More blocks in styles.css, shown in use on work-brand-character.html:
+  · .case-panel: a flat SVG on a colour field (--panel, --fig).
+  · .case-bleed-row--fit: full-bleed row of mixed formats at one height (--ar).
+  · .case-bleed-row--4: four small squares across from md, two across on mobile.
+  · .case-band: square media centred on a 16:9 band (--band) instead of cropped.
+  · .case-pan: a tall image in a fixed 16:9 window that scrolls vertically
+    (tabindex="0" role="region" aria-label="…" on the window). Add data-autopan,
+    .case-pan--bleed, a .case-pan-wrap around it, a .case-pan__toggle button and
+    case-pan.js for a full-bleed window that glides up and down on its own.
+  · .case-compare: columns pairing a 2D panel with its 3D render (--cols).
+  · .case-swatches: a palette, one swatch per colour with name, HEX and use.
+  · .case-video + case-video.js: muted ambient clips, data-autoplay, optional
+    data-play-once. Keep `controls` and preload="none" in the markup: the script
+    loads each clip 300px ahead and swaps the controls for a small pause/play
+    button. With reduced motion nothing starts and the controls stay.
+
+  Serif: the case template is an exception to the "serif for h1 only" rule;
+  .case-h2, .case-h3 and the next-project title use DM Serif Display.
+-->
+
+  <!-- ===== CASE / INTRO ===== -->
+  <section class="case-intro grain">
+    <div class="stars"></div>
+    <div class="case-wrap case-intro__inner">
+      <a href="work" class="case-intro__back case-meta quiet-link">
+        <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> All work
+      </a>
+      <p class="case-label case-intro__label">Selected work &middot; Discipline</p>
+      <h1 class="case-h1">Project name.</h1>
+      <p class="case-lead">One sentence that says what the project is and who it is for.</p>
+      <dl class="case-intro__meta">
+        <div><dt class="case-label">Role</dt><dd class="case-meta">[Your role]</dd></div>
+        <div><dt class="case-label">Context</dt><dd class="case-meta">[Client / in-house / independent]</dd></div>
+        <div><dt class="case-label">Year</dt><dd class="case-meta">[Year]</dd></div>
+        <div><dt class="case-label">Deliverables</dt><dd class="case-meta">[What was made]</dd></div>
+        <div><dt class="case-label">Status</dt><dd class="case-meta">[Live / ongoing / concept]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== HERO: full bleed 1440 × 810, the strongest image in the project ===== -->
+  <!-- <figure class="case-bleed"><img src="…" data-no-zoom alt="…" width="…" height="…" fetchpriority="high" /></figure> -->
+  <div class="case-bleed"><div class="case-placeholder aspect-[16/9]"><p class="case-h3">Hero</p><p class="case-caption">Full bleed · 1440 × 810</p></div></div>
+
+  <!-- ===== CASE / AT A GLANCE ===== -->
+  <section class="case-wrap case-glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="case-label">At a glance</h2>
+    <div class="case-glance__cols">
+      <div class="case-glance__col"><h3 class="case-h3">The challenge</h3><p class="case-body">[One or two sentences.]</p></div>
+      <div class="case-glance__col"><h3 class="case-h3">What I did</h3><p class="case-body">[One or two sentences.]</p></div>
+      <div class="case-glance__col"><h3 class="case-h3">The result</h3><p class="case-body">[One or two sentences.]</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 01 CONTEXT ===== -->
+  <section aria-labelledby="ch-01">
+    <!-- CASE / CHAPTER HEADER. The body <p> is optional. -->
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker">01 &middot; Context</p>
+        <h2 id="ch-01" class="case-h2">[Why the project exists.]</h2>
+      </div>
+      <p class="case-body case-chapter__body">[The problem or opportunity in two or three sentences.]</p>
+    </div>
+    <div class="case-wrap">
+      <!-- Running text: 760 column -->
+      <div class="case-flow case-body">
+        <p>[Body text.]</p>
+      </div>
+      <!-- Optional H3 subsection: Challenge, Constraints, Success criteria… -->
+      <div class="case-sub case-flow case-body">
+        <p class="case-label">[Optional label]</p>
+        <h3 class="case-h3">[Subsection heading.]</h3>
+        <p>[Body text.]</p>
+      </div>
+      <!-- Content width image (1200) with italic caption -->
+      <figure class="case-figure mt-10 md:mt-12">
+        <div class="case-placeholder aspect-[16/9]"><p class="case-h3">Context image</p><p class="case-caption">Content width · 1200 · diagram, original material or problem screenshot</p></div>
+        <!-- <img src="…" alt="…" width="…" height="…" loading="lazy" decoding="async" /> -->
+        <figcaption class="case-caption">[Italic caption: one line that says what the image shows.]</figcaption>
+      </figure>
+      <!-- Collage at content width: early material, sketches, prototypes. Images keep
+           their own proportions and share a row height. --ar = width / height as one
+           number. Up to three per row; add a new .case-collage__row for more. -->
+      <div class="case-collage mt-12 md:mt-16">
+        <div class="case-collage__row">
+          <figure class="case-figure" style="--ar: 1.3333;">
+            <div class="case-placeholder" style="aspect-ratio: 4 / 3;"><p class="case-h3">Photo</p><p class="case-caption">4:3 · --ar: 1.3333</p></div>
+            <figcaption class="case-caption">[Caption]</figcaption>
+          </figure>
+          <figure class="case-figure" style="--ar: 1;">
+            <div class="case-placeholder" style="aspect-ratio: 1;"><p class="case-h3">Sketch</p><p class="case-caption">1:1 · --ar: 1</p></div>
+            <figcaption class="case-caption">[Caption]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 MY ROLE ===== -->
+  <section aria-labelledby="ch-02">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker">02 &middot; My role</p>
+        <h2 id="ch-02" class="case-h2">[What I did.]</h2>
+      </div>
+      <p class="case-body case-chapter__body">[Your contribution, and who else was involved. Credit collaborators by name.]</p>
+    </div>
+    <div class="case-wrap">
+      <ul class="case-flow case-body case-list">
+        <li>[Discipline] &ndash; [what you did]</li>
+        <li>[Discipline] &ndash; [what you did]</li>
+        <li>[Discipline] &ndash; [what you did]</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 03–N PROJECT-SPECIFIC CHAPTERS ===== -->
+  <section aria-labelledby="ch-03">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker">03 &middot; [Chapter]</p>
+        <h2 id="ch-03" class="case-h2">[A short statement.]</h2>
+      </div>
+      <p class="case-body case-chapter__body">[Project-specific chapter. Showcase work goes full bleed.]</p>
+    </div>
+
+    <!-- Full bleed 1-up, 1440 × 810. Add case-bleed--natural to keep the image's own proportions. -->
+    <figure class="case-bleed">
+      <div class="case-placeholder aspect-[16/9]"><p class="case-h3">Showcase</p><p class="case-caption">Full bleed · 1440 × 810</p></div>
+    </figure>
+
+    <!-- Full bleed 2-up, 720 × 720, no gaps -->
+    <div class="case-bleed-row case-bleed-row--2">
+      <figure><div class="case-placeholder aspect-square"><p class="case-h3">Pair A</p></div></figure>
+      <figure><div class="case-placeholder aspect-square"><p class="case-h3">Pair B</p></div></figure>
+    </div>
+
+    <!-- Full bleed 3-up, 480 × 480, no gaps -->
+    <div class="case-bleed-row case-bleed-row--3">
+      <figure><div class="case-placeholder aspect-square"><p class="case-h3">Grid A</p></div></figure>
+      <figure><div class="case-placeholder aspect-square"><p class="case-h3">Grid B</p></div></figure>
+      <figure><div class="case-placeholder aspect-square"><p class="case-h3">Grid C</p></div></figure>
+    </div>
+  </section>
+
+  <!-- ===== CASE / STATEMENT (optional, at most once, long cases only) =====
+       A dark pause for the case's most important point: a key insight, a quote or
+       one showcase moment. Never decoration; delete this block if not needed. -->
+  <section class="case-statement grain" aria-labelledby="statement-heading">
+    <div class="stars"></div>
+    <div class="case-wrap case-statement__inner">
+      <p class="case-label case-statement__label">[Label, e.g. Key insight]</p>
+      <h2 id="statement-heading" class="case-h2">[The one thing the reader should remember.]</h2>
+      <p class="case-lead">[Optional: one or two sentences that back it up.]</p>
+    </div>
+  </section>
+
+  <!-- ===== NN REFLECTION (always last) ===== -->
+  <section aria-labelledby="ch-reflection">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker">0N &middot; Reflection</p>
+        <h2 id="ch-reflection" class="case-h2">[What I learned.]</h2>
+      </div>
+      <p class="case-body case-chapter__body">[Lessons, what you would do differently, and what comes next.]</p>
+    </div>
+    <div class="h-16 md:h-24" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== CASE / NEXT PROJECT (fixed bottom, before the global contact block) ===== -->
+  <section class="case-next grain" aria-labelledby="next-heading">
+    <div class="case-wrap case-next__inner">
+      <h2 id="next-heading" class="case-label case-next__label">Next project</h2>
+      <a href="[next-page]" class="case-next__link link-cta">
+        <span class="case-h2">Project name</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a href="work" class="case-next__back case-meta quiet-link">
+        <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> Back to all work
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

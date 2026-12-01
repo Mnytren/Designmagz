@@ -1,9 +1,11 @@
 /* ==========================================================================
    MAGZ lightbox
-   Makes case-study imagery clickable: opens full-screen, arrow through the set,
-   Esc/backdrop to close. Collects every content image on the page — anything
-   inside a link, nav, header or footer is left alone so navigation still wins.
-   Opt an image out with data-no-zoom.
+   Makes case-study imagery clickable: opens full-screen, arrow or swipe through
+   the set. Closes with Esc, the close button, Back (button or swipe gesture),
+   swipe down on touch, and a backdrop click with a mouse. Collects every content
+   image on the page: anything inside a link, nav, header or footer is left alone
+   so navigation still wins. Opt an image out with data-no-zoom, and do that for
+   heroes, covers and overview images, where enlarging adds little.
    ========================================================================== */
 (function () {
   'use strict';
@@ -97,21 +99,35 @@
     if (!single) { preload(index + 1 >= images.length ? 0 : index + 1); }
   }
 
+  /* Opening adds a history entry, so Back (the button or the swipe gesture)
+     closes the viewer instead of leaving the case study. */
   function open(i) {
+    if (isOpen) { show(i); return; }   // one history entry per opening
     lastFocus = document.activeElement;
     show(i);
     isOpen = true;
     box.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    history.pushState({ lightbox: true }, '');
     (single ? btnClose : btnNext).focus();
   }
 
-  function close() {
+  function hide() {
     isOpen = false;
     box.classList.remove('is-open');
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+
+  /* Every other way of closing steps back over that entry; popstate then hides. */
+  function close() {
+    if (history.state && history.state.lightbox) history.back();
+    else hide();
+  }
+
+  window.addEventListener('popstate', function () {
+    if (isOpen) hide();
+  });
 
   /* Make each image behave like a button, for mouse and keyboard alike. */
   images.forEach(function (img, i) {
@@ -132,9 +148,16 @@
   btnPrev.addEventListener('click', function () { show(index - 1); });
   btnNext.addEventListener('click', function () { show(index + 1); });
 
-  /* Click the backdrop (but not the picture itself) to dismiss. */
+  /* Click the backdrop to dismiss, with a mouse only. On a phone the picture fills
+     just a band of the screen, so a stray thumb on the backdrop would close it;
+     touch has the close button, swipe down and Back instead. The click's own
+     pointerType decides where the browser reports it (a touchscreen laptop
+     matches "hover: hover"); otherwise the media query does. */
+  var hasMouse = window.matchMedia('(hover: hover)').matches;
   stage.addEventListener('click', function (e) {
-    if (e.target === stage || e.target === stage.firstElementChild) close();
+    if (e.target !== stage) return;   // the backdrop itself, not the figure
+    var mouse = e.pointerType ? e.pointerType === 'mouse' : hasMouse;
+    if (mouse) close();
   });
 
   document.addEventListener('keydown', function (e) {
@@ -155,15 +178,27 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  /* Swipe between images on touch devices. */
-  var touchX = null;
+  /* Swipe sideways between images, or down to close. A pinch (two fingers) never
+     counts as a swipe, and neither does a one-finger drag while the page is
+     zoomed in, since that drag pans the picture. Swipe down is off for tall
+     images, which scroll. */
+  var touchX = null, touchY = null;
+  function zoomedIn() {
+    return !!window.visualViewport && window.visualViewport.scale > 1.01;
+  }
   stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length > 1 || zoomedIn()) { touchX = null; return; }
     touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
   }, { passive: true });
   stage.addEventListener('touchend', function (e) {
-    if (touchX === null || single) return;
+    if (touchX === null || e.touches.length > 0) { touchX = null; return; }
     var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) show(dx < 0 ? index + 1 : index - 1);
+    var dy = e.changedTouches[0].clientY - touchY;
     touchX = null;
+    if (dy > 90 && Math.abs(dx) < 60 && !box.classList.contains('is-tall')) { close(); return; }
+    if (single || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    show(dx < 0 ? index + 1 : index - 1);
   }, { passive: true });
+  stage.addEventListener('touchcancel', function () { touchX = null; }, { passive: true });
 })();

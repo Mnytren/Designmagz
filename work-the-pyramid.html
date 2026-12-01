@@ -49,7 +49,7 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-cream text-forest-deep antialiased">
+<body class="case-page text-forest-deep antialiased">
 
   <!-- ============ NAV ============ -->
   <header class="sticky top-0 z-40 bg-forest-deep/85 backdrop-blur-md text-cream grain">
@@ -85,349 +85,275 @@
     </nav>
   </div>
 
-  <!-- ============ PROJECT HERO ============ -->
-  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
+  <!-- Case study template (Figma "Case study — mal"). Components and text styles
+       live in styles.css under CASE STUDY TEMPLATE; starter markup in
+       templates/case-study.html. -->
+
+  <!-- ============ CASE / INTRO ============ -->
+  <section class="case-intro grain">
     <div class="stars"></div>
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-10 pb-10 md:pt-12 md:pb-12 relative z-10">
-      <a href="work" class="quiet-link eyebrow text-cream/60 inline-flex items-center gap-2 reveal">
+    <div class="case-wrap case-intro__inner">
+      <a href="work" class="case-intro__back case-meta quiet-link reveal">
         <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> All work
       </a>
-      <p class="eyebrow text-acid mt-5 reveal" style="transition-delay: 80ms;">Selected work &middot; Game &amp; product design</p>
-      <h1 class="font-display text-4xl md:text-6xl leading-[1.1] mt-4 max-w-3xl reveal" style="transition-delay: 160ms;">
-        The Pyramid.
-      </h1>
-      <p class="mt-4 max-w-2xl text-cream/90 text-lg md:text-xl font-display leading-snug reveal" style="transition-delay: 220ms;">
+      <p class="case-label case-intro__label reveal" style="transition-delay: 80ms;">Selected work &middot; Game &amp; product design</p>
+      <h1 class="case-h1 reveal" style="transition-delay: 160ms;">The Pyramid.</h1>
+      <p class="case-lead reveal" style="transition-delay: 220ms;">
         Designing a complete board game experience, from concept to production.
       </p>
-      <p class="mt-6 max-w-xl text-cream/80 md:text-lg leading-[1.8] reveal" style="transition-delay: 300ms;">
-        A board game inspired by ancient Egypt, designed from concept to production.
-        The project combines game mechanics, visual identity, character design,
-        illustration and information design into a complete player experience.
-      </p>
-
-      <!-- Project facts close the hero, so the essentials are known before the work. -->
-      <dl class="mt-8 md:mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl reveal" style="transition-delay: 380ms;">
+      <dl class="case-intro__meta reveal" style="transition-delay: 300ms;">
         <div>
-          <dt class="eyebrow text-cream/60">Client</dt>
-          <dd class="mt-2 text-cream/90">Agames</dd>
+          <dt class="case-label">Role</dt>
+          <dd class="case-meta">Game design, visual design &amp; worldbuilding</dd>
         </div>
         <div>
-          <dt class="eyebrow text-cream/60">Role</dt>
-          <dd class="mt-2 text-cream/90">Game design, visual design &amp; worldbuilding</dd>
+          <dt class="case-label">Context</dt>
+          <!-- USIKKER: the old page said "Client: Agames", but Overview calls it
+               "an original board game project". Client work or own project? -->
+          <dd class="case-meta">Client &middot; Agames</dd>
         </div>
         <div>
-          <dt class="eyebrow text-cream/60">Deliverables</dt>
-          <dd class="mt-2 text-cream/90">Concept, cards, rulebook, illustration, production</dd>
+          <dt class="case-label">Year</dt>
+          <dd class="case-meta">2026</dd>
         </div>
         <div>
-          <dt class="eyebrow text-cream/60">Year</dt>
-          <dd class="mt-2 text-cream/90">2026</dd>
+          <dt class="case-label">Deliverables</dt>
+          <dd class="case-meta">Concept, cards, rulebook, illustration, production</dd>
+        </div>
+        <div>
+          <dt class="case-label">Status</dt>
+          <!-- USIKKER: based on "until the project was ready for manufacturing".
+               Produced, launched, crowdfunding? -->
+          <dd class="case-meta">Ready for production</dd>
         </div>
       </dl>
     </div>
   </section>
 
-  <!-- ============ BOX ART + 01 OVERVIEW ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-12 pb-24 md:pt-14 md:pb-32">
-      <figure class="reveal">
-        <img src="assets/pyramid/the-pyramid-board-game.webp" alt="The Pyramid, the complete game laid out: illustrated box, modular tile board, character, trap and tomb card decks, player pieces, dice, coins and the rulebook" width="2000" height="1154" class="w-full rounded-2xl shadow-forest" />
-        <figcaption class="eyebrow text-forest-deep/40 mt-4">The complete game: board, cards, pieces and rulebook</figcaption>
-      </figure>
+  <!-- ============ HERO (full bleed 1440 × 810) ============ -->
+  <figure class="case-bleed">
+    <img src="assets/pyramid/the-pyramid-board-game.webp" data-no-zoom alt="The Pyramid, the complete game laid out: illustrated box, modular tile board, character, trap and tomb card decks, player pieces, dice, coins and the rulebook" width="2000" height="1154" fetchpriority="high" />
+    <figcaption class="case-caption">The complete game: board, cards, pieces and rulebook</figcaption>
+  </figure>
 
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16 mt-20 md:mt-28">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">01 &middot; Overview</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">One world,<br/>built to be played.</h2>
-        </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>
-            The Pyramid is an original board game project inspired by ancient Egyptian
-            mythology, exploration and strategy.
-          </p>
-          <p>
-            The project began as an idea for a thematic tabletop experience and gradually
-            evolved into a complete game system with its own visual identity, characters,
-            illustrations, symbols, cards and supporting materials.
-          </p>
-          <p>
-            My goal was not only to create a functional game, but also to build a cohesive
-            world where mechanics, storytelling and visual design work together to support
-            the player experience.
-          </p>
-        </div>
+  <!-- ============ CASE / AT A GLANCE ============ -->
+  <!-- USIKKER: the three lines below are drafts put together from the page's
+       own sentences. Check them before this goes live. -->
+  <section class="case-wrap case-glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="case-label reveal">At a glance</h2>
+    <div class="case-glance__cols">
+      <div class="case-glance__col reveal">
+        <h3 class="case-h3">The challenge</h3>
+        <p class="case-body">Design a game that feels easy to understand while supporting multiple mechanics, card types, symbols and player interactions.</p>
+      </div>
+      <div class="case-glance__col reveal" style="transition-delay: 80ms;">
+        <h3 class="case-h3">What I did</h3>
+        <p class="case-body">The complete design process: game concept, visual identity, illustration and assets, card and rulebook design, and production.</p>
+      </div>
+      <div class="case-glance__col reveal" style="transition-delay: 160ms;">
+        <h3 class="case-h3">The result</h3>
+        <p class="case-body">A complete game system with its own visual identity, characters, cards and rulebook, refined through prototyping and playtesting until it was ready for manufacturing.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 02 THE CHALLENGE ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
-      <div class="pt-16 md:pt-20 border-t border-forest-deep/15 grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">02 &middot; The challenge</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">A lot to learn,<br/>fast.</h2>
-        </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>
-            The challenge was to design a game that feels easy to understand while
-            supporting multiple mechanics, card types, symbols and player interactions.
-          </p>
-          <p>That meant focusing on:</p>
-          <ul class="space-y-3 pl-5 list-disc marker:text-forest">
-            <li>Visual clarity</li>
-            <li>Consistent iconography</li>
-            <li>Information hierarchy</li>
-            <li>Thematic world-building</li>
-          </ul>
-        </div>
+  <!-- ============ 01 CONTEXT (Overview + The challenge) ============ -->
+  <section aria-labelledby="ch-01">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title reveal">
+        <p class="case-label case-chapter__kicker">01 &middot; Context</p>
+        <h2 id="ch-01" class="case-h2">One world, built to be played.</h2>
       </div>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        A board game inspired by ancient Egypt, designed from concept to production.
+        The project combines game mechanics, visual identity, character design,
+        illustration and information design into a complete player experience.
+      </p>
     </div>
-  </section>
-
-  <!-- ============ 03 MY ROLE ============ -->
-  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
-      <div class="max-w-2xl reveal">
-        <p class="eyebrow text-acid">03 &middot; My role</p>
-        <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">One project,<br/>every discipline.</h2>
-        <p class="mt-6 text-cream/75 leading-[1.8]">
-          This was a multidisciplinary project where I was responsible for the complete
-          design process:
+    <div class="case-wrap">
+      <div class="case-flow case-body reveal">
+        <p>
+          The Pyramid is an original board game project inspired by ancient Egyptian
+          mythology, exploration and strategy.
+        </p>
+        <p>
+          The project began as an idea for a thematic tabletop experience and gradually
+          evolved into a complete game system with its own visual identity, characters,
+          illustrations, symbols, cards and supporting materials.
+        </p>
+        <p>
+          My goal was not only to create a functional game, but also to build a cohesive
+          world where mechanics, storytelling and visual design work together to support
+          the player experience.
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-14 md:mt-16">
-        <div class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal">
-          <h3 class="font-display text-xl">Game concept</h3>
-          <p class="text-cream/70 mt-2 text-[15px]">Core gameplay, player progression and game structure.</p>
-        </div>
-        <div class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-display text-xl">Visual identity</h3>
-          <p class="text-cream/70 mt-2 text-[15px]">Art direction, colour palette and design language.</p>
-        </div>
-        <div class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal" style="transition-delay: 160ms;">
-          <h3 class="font-display text-xl">Illustration &amp; assets</h3>
-          <p class="text-cream/70 mt-2 text-[15px]">Characters, environments, props and iconography.</p>
-        </div>
-        <div class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal">
-          <h3 class="font-display text-xl">Card &amp; rulebook design</h3>
-          <p class="text-cream/70 mt-2 text-[15px]">Layouts focused on clarity and usability.</p>
-        </div>
-        <div class="bg-cream/[0.05] border border-cream/15 rounded-2xl p-6 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-display text-xl">Production</h3>
-          <p class="text-cream/70 mt-2 text-[15px]">Preparation of printed assets for manufacturing.</p>
+      <div class="case-sub case-flow case-body reveal">
+        <p class="case-label">The challenge</p>
+        <h3 class="case-h3">A lot to learn, fast.</h3>
+        <p>
+          The challenge was to design a game that feels easy to understand while
+          supporting multiple mechanics, card types, symbols and player interactions.
+        </p>
+        <p>That meant focusing on:</p>
+        <ul class="case-list">
+          <li>Visual clarity</li>
+          <li>Consistent iconography</li>
+          <li>Information hierarchy</li>
+          <li>Thematic world-building</li>
+        </ul>
+      </div>
+
+      <!-- Collage: early material. Add more figures to the row (max three), or a new
+           .case-collage__row below. --ar = image width / height as one number (4:3 = 1.3333). -->
+      <!-- USIKKER: captions are drafts. The photo's EXIF date is 5 May 2021. -->
+      <div class="case-collage mt-12 md:mt-16">
+        <div class="case-collage__row">
+          <figure class="case-figure reveal" style="--ar: 1.3333;">
+            <img src="assets/pyramid/paper-prototype.webp" data-no-zoom alt="An early paper prototype of The Pyramid: a stepped cardboard board with hand-written tiles in Norwegian, five colour-coded card decks, two turn-summary cards, a die and game pieces" width="1000" height="750" loading="lazy" decoding="async" />
+            <figcaption class="case-caption">An early paper prototype, with hand-written tiles and colour-coded cards</figcaption>
+          </figure>
+          <figure class="case-figure case-figure--framed reveal" style="--ar: 1; transition-delay: 100ms;">
+            <img src="assets/pyramid/board-line-drawing.webp" data-no-zoom alt="The board&rsquo;s symbols drawn in black line art on a grid: the Start tile, tombs, traps, arrows, rocks, rosettes, human-headed birds and the Horus and Anubis tile" width="1400" height="1400" loading="lazy" decoding="async" />
+            <figcaption class="case-caption">The board&rsquo;s symbols in line art</figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 04 DESIGNING A WORLD ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">04 &middot; Designing a world</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Everything from<br/>the same place.</h2>
-        </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>
-            One of the most rewarding aspects of the project was creating a believable
-            visual universe. Every element needed to feel like part of the same world:
-          </p>
-          <ul class="grid grid-cols-2 gap-x-8 gap-y-3 pl-5 list-disc marker:text-forest max-w-md">
-            <li>Characters</li>
-            <li>Symbols</li>
-            <li>Architecture</li>
-            <li>Environments</li>
-            <li>Cards</li>
-            <li>Packaging</li>
-          </ul>
-          <p>
-            Rather than creating individual assets, the goal was to build a cohesive
-            visual system where every component supports the same world and player
-            experience.
-          </p>
-        </div>
+  <!-- ============ 02 MY ROLE ============ -->
+  <section aria-labelledby="ch-02">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title reveal">
+        <p class="case-label case-chapter__kicker">02 &middot; My role</p>
+        <h2 id="ch-02" class="case-h2">One project, every discipline.</h2>
       </div>
+    </div>
+    <div class="case-wrap">
+      <div class="case-flow case-body reveal">
+        <p>
+          This was a multidisciplinary project where I was responsible for the complete
+          design process:
+        </p>
+        <ul class="case-list">
+          <li><span class="font-medium">Game concept</span> &ndash; Core gameplay, player progression and game structure.</li>
+          <li><span class="font-medium">Visual identity</span> &ndash; Art direction, colour palette and design language.</li>
+          <li><span class="font-medium">Illustration &amp; assets</span> &ndash; Characters, environments, props and iconography.</li>
+          <li><span class="font-medium">Card &amp; rulebook design</span> &ndash; Layouts focused on clarity and usability.</li>
+          <li><span class="font-medium">Production</span> &ndash; Preparation of printed assets for manufacturing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-      <!-- Box cover artwork -->
-      <figure class="mt-16 md:mt-24 reveal">
-        <img src="assets/pyramid/box-top-artwork.webp" alt="The Pyramid box cover: the title on a scroll above a winged scarab, a step pyramid flanked by statues of Horus and Anubis, and a sandstone city with a sphinx and temple entrance below" width="2000" height="1592" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-        <figcaption class="eyebrow text-forest-deep/40 mt-4">The box cover: the whole world on one lid</figcaption>
-      </figure>
+  <!-- ============ 03 DESIGNING A WORLD ============ -->
+  <section aria-labelledby="ch-03">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title reveal">
+        <p class="case-label case-chapter__kicker">03 &middot; Designing a world</p>
+        <h2 id="ch-03" class="case-h2">Everything from the same place.</h2>
+      </div>
+    </div>
+    <div class="case-wrap">
+      <div class="case-flow case-body reveal">
+        <p>
+          One of the most rewarding aspects of the project was creating a believable
+          visual universe. Every element needed to feel like part of the same world:
+        </p>
+        <ul class="case-list grid grid-cols-2 gap-x-8 max-w-md [&>li+li]:mt-0 gap-y-2">
+          <li>Characters</li>
+          <li>Symbols</li>
+          <li>Architecture</li>
+          <li>Environments</li>
+          <li>Cards</li>
+          <li>Packaging</li>
+        </ul>
+        <p>
+          Rather than creating individual assets, the goal was to build a cohesive
+          visual system where every component supports the same world and player
+          experience.
+        </p>
+      </div>
+    </div>
 
+    <!-- Box cover artwork: full bleed, own proportions -->
+    <figure class="case-bleed case-bleed--natural mt-12 md:mt-16 reveal">
+      <img src="assets/pyramid/box-top-artwork.webp" data-no-zoom alt="The Pyramid box cover: the title on a scroll above a winged scarab, a step pyramid flanked by statues of Horus and Anubis, and a sandstone city with a sphinx and temple entrance below" width="2000" height="1592" loading="lazy" decoding="async" />
+      <figcaption class="case-caption">The box cover: the whole world on one lid</figcaption>
+    </figure>
+
+    <div class="case-wrap">
       <!-- Building the pyramid -->
-      <div class="mt-16 md:mt-24">
-        <div class="max-w-2xl reveal">
-          <h3 class="font-display text-2xl md:text-3xl leading-tight">Building the Pyramid</h3>
-          <p class="mt-5 text-forest-deep/80 leading-[1.8]">
-            The game board is built from four modular levels stacked to create a physical
-            pyramid. Players gradually climb towards the summit while navigating traps,
-            tombs and secret pathways.
-          </p>
-        </div>
-        <div class="grid md:grid-cols-12 gap-6 md:gap-8 mt-10 md:mt-12 items-start">
-          <figure class="md:col-span-4 reveal">
-            <img src="assets/pyramid/building-the-pyramid.webp" alt="The four levels of the game board shown apart: a large base ring of tiles marked Start, traps and tombs, two smaller rings above it, and the single summit tile on top" width="2000" height="3048" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-            <figcaption class="eyebrow text-forest-deep/40 mt-3">The four levels, taken apart</figcaption>
-          </figure>
-          <figure class="md:col-span-8 reveal" style="transition-delay: 100ms;">
-            <img src="assets/pyramid/level-transition.webp" alt="Close-up of the stacked levels, showing the Up and Down tiles and the arrows that carry a player between one level and the next" width="1600" height="1225" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-            <figcaption class="eyebrow text-forest-deep/40 mt-3">Up and down, from one level to the next</figcaption>
-          </figure>
-        </div>
+      <div class="case-sub case-flow case-body reveal">
+        <h3 class="case-h3">Building the Pyramid</h3>
+        <p>
+          The game board is built from four modular levels stacked to create a physical
+          pyramid. Players gradually climb towards the summit while navigating traps,
+          tombs and secret pathways.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-12 gap-6 md:gap-8 mt-10 md:mt-12 items-start">
+        <figure class="case-figure case-figure--framed md:col-span-4 reveal">
+          <img src="assets/pyramid/building-the-pyramid.webp" data-no-zoom alt="The four levels of the game board shown apart: a large base ring of tiles marked Start, traps and tombs, two smaller rings above it, and the single summit tile on top" width="2000" height="3048" loading="lazy" decoding="async" />
+          <figcaption class="case-caption">The four levels, taken apart</figcaption>
+        </figure>
+        <figure class="case-figure case-figure--framed md:col-span-8 reveal" style="transition-delay: 100ms;">
+          <img src="assets/pyramid/level-transition.webp" data-no-zoom alt="Close-up of the stacked levels, showing the Up and Down tiles and the arrows that carry a player between one level and the next" width="1600" height="1225" loading="lazy" decoding="async" />
+          <figcaption class="case-caption">Up and down, from one level to the next</figcaption>
+        </figure>
       </div>
 
       <!-- Gameplay flow + board details -->
-      <div class="mt-16 md:mt-24">
-        <div class="grid md:grid-cols-12 gap-10 md:gap-16 reveal">
-          <div class="md:col-span-5">
-            <h3 class="font-display text-2xl md:text-3xl leading-tight">Gameplay Flow</h3>
-            <p class="mt-5 text-forest-deep/80 leading-[1.8]">
-              Players climb through four pyramid levels, encounter traps and tombs, collect
-              treasures, and compete to reach the top.
-            </p>
-          </div>
-          <div class="md:col-span-6 md:col-start-7">
-            <p class="eyebrow text-forest">Board details</p>
-            <ul class="mt-5 space-y-3 pl-5 list-disc marker:text-forest text-forest-deep/80">
-              <li>Tomb fields</li>
-              <li>Trap fields</li>
-              <li>Up fields</li>
-              <li>Down fields</li>
-              <li>Treasure</li>
-            </ul>
-          </div>
-        </div>
-        <div class="grid md:grid-cols-12 gap-6 md:gap-8 mt-10 md:mt-12 items-start">
-          <figure class="md:col-span-7 reveal">
-            <img src="assets/pyramid/gameplay-arrow.webp" alt="The assembled pyramid board seen at an angle, with a red line tracing the route from Start, around the base ring and up through each level to the summit tile" width="1800" height="1433" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-            <figcaption class="eyebrow text-forest-deep/40 mt-3">One route to the top, traced</figcaption>
-          </figure>
-          <figure class="md:col-span-5 reveal" style="transition-delay: 100ms;">
-            <img src="assets/pyramid/coin-summit.webp" alt="Close-up of a gold coin resting on the summit tile of the pyramid, surrounded by trap, tomb, up and down tiles" width="1400" height="1400" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-            <figcaption class="eyebrow text-forest-deep/40 mt-3">The treasure, waiting at the summit</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Rulebook design -->
-      <div class="mt-16 md:mt-24">
-        <div class="grid md:grid-cols-12 gap-10 md:gap-16 reveal">
-          <div class="md:col-span-5">
-            <p class="eyebrow text-forest">Rulebook design</p>
-            <h3 class="font-display text-2xl md:text-3xl leading-tight mt-4">Designing for clarity<br/>and accessibility.</h3>
-          </div>
-          <div class="md:col-span-7 max-w-xl text-forest-deep/80 leading-[1.8]">
-            <p>
-              The rulebook was designed to help new players understand the game quickly.
-              Visual hierarchy, illustrations, icons and gameplay examples were used to
-              simplify complex mechanics and improve the onboarding experience.
-            </p>
-          </div>
-        </div>
-        <div class="mt-10 md:mt-12 reveal" data-carousel aria-roledescription="carousel" aria-label="Rulebook spreads">
-          <div class="carousel-track rounded-2xl border border-forest-deep/15 overflow-hidden">
-            <figure class="carousel-slide is-active">
-              <img src="assets/pyramid/rulebook-2-3.webp" alt="The Pyramid rulebook, pages 2&ndash;3: the goal, setup, building the pyramid, pawns and cards, voting cards and shuffling" width="1917" height="1080" decoding="async" />
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/pyramid/rulebook-4-5.webp" alt="The Pyramid rulebook, pages 4&ndash;5" width="1917" height="1080" loading="lazy" decoding="async" />
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/pyramid/rulebook-6-7.webp" alt="The Pyramid rulebook, pages 6&ndash;7" width="1917" height="1080" loading="lazy" decoding="async" />
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/pyramid/rulebook-8-9.webp" alt="The Pyramid rulebook, pages 8&ndash;9" width="1917" height="1080" loading="lazy" decoding="async" />
-            </figure>
-            <figure class="carousel-slide">
-              <img src="assets/pyramid/rulebook-10-11.webp" alt="The Pyramid rulebook, pages 10&ndash;11" width="1917" height="1080" loading="lazy" decoding="async" />
-            </figure>
-          </div>
-          <div class="carousel-dots">
-            <button type="button" class="carousel-dot is-active" aria-label="Show pages 2&ndash;3" aria-current="true"></button>
-            <button type="button" class="carousel-dot" aria-label="Show pages 4&ndash;5"></button>
-            <button type="button" class="carousel-dot" aria-label="Show pages 6&ndash;7"></button>
-            <button type="button" class="carousel-dot" aria-label="Show pages 8&ndash;9"></button>
-            <button type="button" class="carousel-dot" aria-label="Show pages 10&ndash;11"></button>
-          </div>
-          <p class="eyebrow text-forest-deep/40 mt-3 text-center">The rulebook, spread by spread</p>
-        </div>
-      </div>
-
-      <!-- Character gallery -->
-      <figure class="mt-12 md:mt-16 reveal">
-        <img src="assets/pyramid/character-gallery.webp" alt="The character gallery of The Pyramid: twelve illustrated characters on labelled cards beneath a &lsquo;Character gallery&rsquo; scroll banner: Anubis, Horus, Netjerikhet, Tutankhamun, a temple official, a court official, a slave worker, Nefertiti, the God&rsquo;s Wife, Ra, Cleopatra and a statue" width="2000" height="2203" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-        <figcaption class="eyebrow text-forest-deep/40 mt-4">The full cast, on one page</figcaption>
-      </figure>
-
-      <!-- Props & relics gallery -->
-      <figure class="mt-12 md:mt-16 reveal">
-        <img src="assets/pyramid/props-relics-gallery.webp" alt="The props and relics gallery of The Pyramid: a canopic jar, trap spikes, a sphinx, a seated statue, the winged scarab, and a set of relic symbols including the crook and flail, sun, eyes of Horus, ankh, scarab and winged sun disc" width="2000" height="1613" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-        <figcaption class="eyebrow text-forest-deep/40 mt-4">Objects and symbols that furnish the world</figcaption>
-      </figure>
-
-      <!-- Environment gallery -->
-      <figure class="mt-12 md:mt-16 reveal">
-        <img src="assets/pyramid/environment-gallery.webp" alt="The environment gallery of The Pyramid: palm trees, lotus flowers and pottery, temple pillars, desert rocks, a set of sandstone buildings, and the pyramid seen from the outside and at its entrance" width="2000" height="2205" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-        <figcaption class="eyebrow text-forest-deep/40 mt-4">The world around the game: from palm trees to the pyramid itself</figcaption>
-      </figure>
-
-      <!-- Board iconography -->
-      <div class="mt-16 md:mt-24">
-        <div class="max-w-2xl reveal">
-          <h3 class="font-display text-2xl md:text-3xl leading-tight">Board Iconography</h3>
-          <p class="mt-5 text-forest-deep/80 leading-[1.8]">
-            Custom iconography system developed for navigation, hazards, rewards and
-            progression.
+      <div class="case-sub grid md:grid-cols-12 gap-10 md:gap-16 case-body reveal">
+        <div class="md:col-span-6">
+          <h3 class="case-h3">Gameplay Flow</h3>
+          <p class="mt-4">
+            Players climb through four pyramid levels, encounter traps and tombs, collect
+            treasures, and compete to reach the top.
           </p>
         </div>
-        <figure class="mt-10 md:mt-12 reveal">
-          <img src="assets/pyramid/iconography.webp" alt="Twelve board icons with their meanings: normal field for a safe step, two icons for moving one level up by voting, arrow for up or down, rock slide for one level down, landing field for levelling up, tomb and trap for drawing a card, and the top where the game ends" width="2000" height="1528" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-          <figcaption class="eyebrow text-forest-deep/40 mt-3">Every field, and what it does</figcaption>
-        </figure>
-      </div>
-
-      <!-- Card design -->
-      <div class="mt-16 md:mt-24">
-        <div class="max-w-2xl reveal">
-          <h3 class="font-display text-2xl md:text-3xl leading-tight">Card Design</h3>
-          <p class="eyebrow text-forest mt-6">Shuffling</p>
-          <p class="mt-3 text-forest-deep/80 leading-[1.8]">
-            Shuffle all the 5 stacks of cards and place these on the side of the game
-            board face down.
-          </p>
-        </div>
-        <figure class="mt-10 md:mt-12 reveal">
-          <img src="assets/pyramid/cards-close-up.webp" alt="The five card types side by side (Special Card, Vote Card, Tomb Card, Trap Card and Member Card), with a fanned stack of cards beside them" width="2400" height="691" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-          <figcaption class="eyebrow text-forest-deep/40 mt-3">Five stacks, one visual family</figcaption>
-        </figure>
-
-        <div class="max-w-2xl mt-14 md:mt-20 reveal">
-          <p class="eyebrow text-forest">Action cards</p>
-          <p class="mt-3 text-forest-deep/80 leading-[1.8]">
-            Choose your colour, then fetch the pawn and character card in that same
-            colour.
-          </p>
-        </div>
-        <figure class="mt-10 md:mt-12 reveal">
-          <img src="assets/pyramid/action-cards.webp" alt="Character and action cards in six player colours (red, white, blue, green, yellow and black), each showing a god or pharaoh such as Horus, Netjerikhet, Tutankhamun, Anubis, Cleopatra and Ra, with the turn options listed beside them and the card backs alongside" width="2400" height="691" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-          <figcaption class="eyebrow text-forest-deep/40 mt-3">One colour, one character, one set of moves</figcaption>
-        </figure>
-
-        <div class="grid md:grid-cols-12 gap-6 md:gap-8 mt-6 md:mt-8 items-start">
-          <figure class="md:col-span-7 reveal">
-            <img src="assets/pyramid/action-card-mockup.webp" alt="The assembled board with a blue pawn on the Start tile and the matching blue Tutankhamun action card placed in front of it" width="1800" height="1433" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-            <figcaption class="eyebrow text-forest-deep/40 mt-3">Pawn and card, matched by colour</figcaption>
-          </figure>
-          <figure class="md:col-span-5 reveal" style="transition-delay: 100ms;">
-            <img src="assets/pyramid/action-cards-detail.webp" alt="The six action cards laid out beside the game box, each outlined in a player colour: red, green, yellow, white, black and blue" width="1400" height="1400" loading="lazy" decoding="async" class="w-full rounded-2xl border border-forest-deep/15" />
-            <figcaption class="eyebrow text-forest-deep/40 mt-3">All six, beside the box</figcaption>
-          </figure>
+        <div class="md:col-span-5 md:col-start-8">
+          <p class="case-label case-accent">Board details</p>
+          <ul class="case-list mt-4">
+            <li>Tomb fields</li>
+            <li>Trap fields</li>
+            <li>Up fields</li>
+            <li>Down fields</li>
+            <li>Treasure</li>
+          </ul>
         </div>
       </div>
+    </div>
 
+    <!-- Full bleed 2-up (720 × 720) -->
+    <div class="case-bleed-row case-bleed-row--2 mt-10 md:mt-12">
+      <figure class="reveal">
+        <img src="assets/pyramid/gameplay-arrow.webp" data-no-zoom alt="The assembled pyramid board seen at an angle, with a red line tracing the route from Start, around the base ring and up through each level to the summit tile" width="1800" height="1433" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">One route to the top, traced</figcaption>
+      </figure>
+      <figure class="reveal" style="transition-delay: 100ms;">
+        <img src="assets/pyramid/coin-summit.webp" data-no-zoom alt="Close-up of a gold coin resting on the summit tile of the pyramid, surrounded by trap, tomb, up and down tiles" width="1400" height="1400" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">The treasure, waiting at the summit</figcaption>
+      </figure>
+    </div>
+
+    <!-- Galleries: content width, they carry text of their own -->
+    <div class="case-wrap">
+      <figure class="case-figure case-figure--framed mt-16 md:mt-24 reveal">
+        <img src="assets/pyramid/character-gallery.webp" data-no-zoom alt="The character gallery of The Pyramid: twelve illustrated characters on labelled cards beneath a &lsquo;Character gallery&rsquo; scroll banner: Anubis, Horus, Netjerikhet, Tutankhamun, a temple official, a court official, a slave worker, Nefertiti, the God&rsquo;s Wife, Ra, Cleopatra and a statue" width="2000" height="2203" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">The full cast, on one page</figcaption>
+      </figure>
+
+      <figure class="case-figure case-figure--framed mt-12 md:mt-16 reveal">
+        <img src="assets/pyramid/props-relics-gallery.webp" data-no-zoom alt="The props and relics gallery of The Pyramid: a canopic jar, trap spikes, a sphinx, a seated statue, the winged scarab, and a set of relic symbols including the crook and flail, sun, eyes of Horus, ankh, scarab and winged sun disc" width="2000" height="1613" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">Objects and symbols that furnish the world</figcaption>
+      </figure>
+
+      <figure class="case-figure case-figure--framed mt-12 md:mt-16 reveal">
+        <img src="assets/pyramid/environment-gallery.webp" data-no-zoom alt="The environment gallery of The Pyramid: palm trees, lotus flowers and pottery, temple pillars, desert rocks, a set of sandstone buildings, and the pyramid seen from the outside and at its entrance" width="2000" height="2205" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">The world around the game: from palm trees to the pyramid itself</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -468,116 +394,212 @@
   </section>
   -->
 
-  <!-- ============ 05 INFORMATION DESIGN ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">05 &middot; Information design through play</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Complexity,<br/>made approachable.</h2>
+  <!-- ============ 04 INFORMATION DESIGN THROUGH PLAY ============ -->
+  <section aria-labelledby="ch-04">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title reveal">
+        <p class="case-label case-chapter__kicker">04 &middot; Information design through play</p>
+        <h2 id="ch-04" class="case-h2">Complexity, made approachable.</h2>
+      </div>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">Many of the design challenges resembled challenges found in digital products.</p>
+    </div>
+    <div class="case-wrap">
+      <div class="case-flow case-body reveal">
+        <div>
+          <p class="font-medium">Players need to:</p>
+          <ul class="case-list mt-3">
+            <li>Learn quickly</li>
+            <li>Understand symbols</li>
+            <li>Navigate information</li>
+            <li>Make decisions confidently</li>
+          </ul>
         </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>Many of the design challenges resembled challenges found in digital products.</p>
-          <div>
-            <p class="font-medium text-forest-deep">Players need to:</p>
-            <ul class="mt-3 space-y-2 pl-5 list-disc marker:text-forest">
-              <li>Learn quickly</li>
-              <li>Understand symbols</li>
-              <li>Navigate information</li>
-              <li>Make decisions confidently</li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-medium text-forest-deep">This required careful consideration of:</p>
-            <ul class="mt-3 space-y-2 pl-5 list-disc marker:text-forest">
-              <li>Visual hierarchy</li>
-              <li>Iconography</li>
-              <li>Layout systems</li>
-              <li>Readability</li>
-              <li>Information density</li>
-            </ul>
-          </div>
-          <p>The goal was always to make complexity feel approachable.</p>
+        <div>
+          <p class="font-medium">This required careful consideration of:</p>
+          <ul class="case-list mt-3">
+            <li>Visual hierarchy</li>
+            <li>Iconography</li>
+            <li>Layout systems</li>
+            <li>Readability</li>
+            <li>Information density</li>
+          </ul>
         </div>
+        <p>The goal was always to make complexity feel approachable.</p>
       </div>
 
-      <!-- Information architecture visual (image to come) -->
-      <figure class="mt-16 md:mt-24 reveal">
-        <div class="rounded-2xl border border-forest-deep/15 bg-forest-deep/[0.04] aspect-[16/9] flex items-center justify-center px-6 text-center">
-          <span class="eyebrow text-forest-deep/40">Information architecture (image coming soon)</span>
+      <!-- Rulebook design -->
+      <div class="case-sub case-flow case-body reveal">
+        <p class="case-label">Rulebook design</p>
+        <h3 class="case-h3">Designing for clarity and accessibility.</h3>
+        <p>
+          The rulebook was designed to help new players understand the game quickly.
+          Visual hierarchy, illustrations, icons and gameplay examples were used to
+          simplify complex mechanics and improve the onboarding experience.
+        </p>
+      </div>
+      <div class="mt-10 md:mt-12 reveal" data-carousel aria-roledescription="carousel" aria-label="Rulebook spreads">
+        <div class="carousel-track border border-forest-deep/15 overflow-hidden">
+          <figure class="carousel-slide is-active">
+            <img src="assets/pyramid/rulebook-2-3.webp" alt="The Pyramid rulebook, pages 2&ndash;3: the goal, setup, building the pyramid, pawns and cards, voting cards and shuffling" width="1917" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="carousel-slide">
+            <img src="assets/pyramid/rulebook-4-5.webp" alt="The Pyramid rulebook, pages 4&ndash;5" width="1917" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="carousel-slide">
+            <img src="assets/pyramid/rulebook-6-7.webp" alt="The Pyramid rulebook, pages 6&ndash;7" width="1917" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="carousel-slide">
+            <img src="assets/pyramid/rulebook-8-9.webp" alt="The Pyramid rulebook, pages 8&ndash;9" width="1917" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="carousel-slide">
+            <img src="assets/pyramid/rulebook-10-11.webp" alt="The Pyramid rulebook, pages 10&ndash;11" width="1917" height="1080" loading="lazy" decoding="async" />
+          </figure>
         </div>
-        <figcaption class="eyebrow text-forest-deep/40 mt-4">How symbols, rules and cards are built up</figcaption>
+        <div class="carousel-dots">
+          <button type="button" class="carousel-dot is-active" aria-label="Show pages 2&ndash;3" aria-current="true"></button>
+          <button type="button" class="carousel-dot" aria-label="Show pages 4&ndash;5"></button>
+          <button type="button" class="carousel-dot" aria-label="Show pages 6&ndash;7"></button>
+          <button type="button" class="carousel-dot" aria-label="Show pages 8&ndash;9"></button>
+          <button type="button" class="carousel-dot" aria-label="Show pages 10&ndash;11"></button>
+        </div>
+        <p class="case-caption mt-3">The rulebook, spread by spread</p>
+      </div>
+
+      <!-- Board iconography -->
+      <div class="case-sub case-flow case-body reveal">
+        <h3 class="case-h3">Board Iconography</h3>
+        <p>
+          Custom iconography system developed for navigation, hazards, rewards and
+          progression.
+        </p>
+      </div>
+      <figure class="case-figure case-figure--framed mt-10 md:mt-12 reveal">
+        <img src="assets/pyramid/iconography.webp" alt="Twelve board icons with their meanings: normal field for a safe step, two icons for moving one level up by voting, arrow for up or down, rock slide for one level down, landing field for levelling up, tomb and trap for drawing a card, and the top where the game ends" width="2000" height="1528" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">Every field, and what it does</figcaption>
+      </figure>
+
+      <!-- Card design -->
+      <div class="case-sub case-flow case-body reveal">
+        <h3 class="case-h3">Card Design</h3>
+        <p class="case-label case-accent !mt-6">Shuffling</p>
+        <p class="!mt-3">
+          Shuffle all the 5 stacks of cards and place these on the side of the game
+          board face down.
+        </p>
+      </div>
+      <figure class="case-figure case-figure--framed mt-10 md:mt-12 reveal">
+        <img src="assets/pyramid/cards-close-up.webp" alt="The five card types side by side (Special Card, Vote Card, Tomb Card, Trap Card and Member Card), with a fanned stack of cards beside them" width="2400" height="691" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">Five stacks, one visual family</figcaption>
+      </figure>
+
+      <div class="case-flow case-body mt-14 md:mt-20 reveal">
+        <p class="case-label case-accent">Action cards</p>
+        <p class="!mt-3">
+          Choose your colour, then fetch the pawn and character card in that same
+          colour.
+        </p>
+      </div>
+      <figure class="case-figure case-figure--framed mt-10 md:mt-12 reveal">
+        <img src="assets/pyramid/action-cards.webp" alt="Character and action cards in six player colours (red, white, blue, green, yellow and black), each showing a god or pharaoh such as Horus, Netjerikhet, Tutankhamun, Anubis, Cleopatra and Ra, with the turn options listed beside them and the card backs alongside" width="2400" height="691" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">One colour, one character, one set of moves</figcaption>
+      </figure>
+    </div>
+
+    <!-- Full bleed 2-up (720 × 720) -->
+    <div class="case-bleed-row case-bleed-row--2 mt-10 md:mt-12">
+      <figure class="reveal">
+        <img src="assets/pyramid/action-card-mockup.webp" data-no-zoom alt="The assembled board with a blue pawn on the Start tile and the matching blue Tutankhamun action card placed in front of it" width="1800" height="1433" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">Pawn and card, matched by colour</figcaption>
+      </figure>
+      <figure class="reveal" style="transition-delay: 100ms;">
+        <img src="assets/pyramid/action-cards-detail.webp" data-no-zoom alt="The six action cards laid out beside the game box, each outlined in a player colour: red, green, yellow, white, black and blue" width="1400" height="1400" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">All six, beside the box</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ PRODUCTION JOURNEY ============ -->
-  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
-      <div class="max-w-2xl reveal">
-        <p class="eyebrow text-acid">The process</p>
-        <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">From concept to production.</h2>
-        <p class="mt-6 text-cream/75 leading-[1.8]">
-          The Pyramid evolved through multiple rounds of prototyping, playtesting and
-          refinement. Each iteration improved the gameplay, visual language and overall
-          player experience until the project was ready for manufacturing.
-        </p>
+  <!-- ============ 05 PROCESS ============ -->
+  <section aria-labelledby="ch-05">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title reveal">
+        <p class="case-label case-chapter__kicker">05 &middot; Process</p>
+        <h2 id="ch-05" class="case-h2">From concept to production.</h2>
       </div>
-
-      <ol class="mt-12 flex flex-wrap items-center gap-x-3 gap-y-4 reveal" aria-label="Production journey">
-        <li class="border border-cream/30 rounded-full px-5 py-2.5 font-medium">Concept</li>
-        <li aria-hidden="true" class="text-cream/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
-        <li class="border border-cream/30 rounded-full px-5 py-2.5 font-medium">Prototype</li>
-        <li aria-hidden="true" class="text-cream/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
-        <li class="border border-cream/30 rounded-full px-5 py-2.5 font-medium">Playtesting</li>
-        <li aria-hidden="true" class="text-cream/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
-        <li class="border border-cream/30 rounded-full px-5 py-2.5 font-medium">Iteration</li>
-        <li aria-hidden="true" class="text-cream/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
-        <li class="border border-cream/30 rounded-full px-5 py-2.5 font-medium">Illustration</li>
-        <li aria-hidden="true" class="text-cream/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        The Pyramid evolved through multiple rounds of prototyping, playtesting and
+        refinement. Each iteration improved the gameplay, visual language and overall
+        player experience until the project was ready for manufacturing.
+      </p>
+    </div>
+    <div class="case-wrap">
+      <ol class="flex flex-wrap items-center gap-x-3 gap-y-4 case-body reveal" aria-label="Production journey">
+        <li class="border border-forest-deep/30 rounded-full px-5 py-2.5 font-medium">Concept</li>
+        <li aria-hidden="true" class="text-forest-deep/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
+        <li class="border border-forest-deep/30 rounded-full px-5 py-2.5 font-medium">Prototype</li>
+        <li aria-hidden="true" class="text-forest-deep/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
+        <li class="border border-forest-deep/30 rounded-full px-5 py-2.5 font-medium">Playtesting</li>
+        <li aria-hidden="true" class="text-forest-deep/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
+        <li class="border border-forest-deep/30 rounded-full px-5 py-2.5 font-medium">Iteration</li>
+        <li aria-hidden="true" class="text-forest-deep/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
+        <li class="border border-forest-deep/30 rounded-full px-5 py-2.5 font-medium">Illustration</li>
+        <li aria-hidden="true" class="text-forest-deep/40 flex items-center"><svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg></li>
         <li class="bg-acid text-forest-deep rounded-full px-5 py-2.5 font-semibold">Production</li>
       </ol>
     </div>
   </section>
 
   <!-- ============ 06 REFLECTION ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">06 &middot; Reflection</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Designing complete<br/>experiences.</h2>
-        </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>
-            The Pyramid demonstrates how game design, storytelling and visual communication
-            work together to create engaging experiences.
-          </p>
-          <p>
-            Throughout the project I developed and refined a complete design system including
-            board mechanics, illustrations, iconography, packaging and printed components.
-          </p>
-          <p>
-            More than a board game, the project became an exercise in designing a coherent
-            experience from concept to production.
-          </p>
-          <p>
-            The project reinforced the importance of building cohesive systems where every
-            element supports the player experience.
-          </p>
-        </div>
+  <section aria-labelledby="ch-06">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title reveal">
+        <p class="case-label case-chapter__kicker">06 &middot; Reflection</p>
+        <h2 id="ch-06" class="case-h2">Designing complete experiences.</h2>
       </div>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        The Pyramid demonstrates how game design, storytelling and visual communication
+        work together to create engaging experiences.
+      </p>
+    </div>
+    <div class="case-wrap">
+      <div class="case-flow case-body reveal">
+        <p>
+          Throughout the project I developed and refined a complete design system including
+          board mechanics, illustrations, iconography, packaging and printed components.
+        </p>
+        <p>
+          More than a board game, the project became an exercise in designing a coherent
+          experience from concept to production.
+        </p>
+        <p>
+          The project reinforced the importance of building cohesive systems where every
+          element supports the player experience.
+        </p>
+      </div>
+    </div>
+    <div class="h-16 md:h-24" aria-hidden="true"></div>
+  </section>
 
-      <div class="mt-16 md:mt-20 text-center reveal">
-        <a href="work" class="btn-field inline-flex items-center gap-2.5 bg-forest-deep text-cream font-medium px-8 py-4 rounded-full">
-          <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> Back to all work
-        </a>
-      </div>
+  <!-- ============ CASE / NEXT PROJECT ============ -->
+  <section class="case-next grain" aria-labelledby="next-heading">
+    <div class="case-wrap case-next__inner">
+      <h2 id="next-heading" class="case-label case-next__label">Next project</h2>
+      <a href="work-brand-character" class="case-next__link link-cta">
+        <span class="case-h2">1881 S&oslash;ke</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a href="work" class="case-next__back case-meta quiet-link">
+        <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> Back to all work
+      </a>
     </div>
   </section>
 
   <!-- ============ CONTACT / FOOTER ============ -->
   <footer id="contact" class="bg-forest-deep text-cream relative overflow-hidden grain border-t border-cream/10">
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-wave aurora-wave--echo"></div>
+      <div class="aurora-wave"></div>
+    </div>
+    <div class="aurora-scrim" aria-hidden="true"></div>
     <div class="stars"></div>
     <div class="max-w-6xl mx-auto px-6 md:px-10 pt-24 pb-12 md:pt-32 relative z-10">
       <div class="md:grid md:grid-cols-12 md:gap-12 md:items-center">

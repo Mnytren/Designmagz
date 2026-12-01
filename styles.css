@@ -25,7 +25,9 @@ body {
 /* Type rule: the serif display face is reserved for h1 only — it reads well at
    hero scale but loses legibility smaller. Everything below h1 that carries
    .font-display (h2/h3, nav links, pull quotes, labels, the wordmark) falls
-   back to DM Sans. To opt a non-h1 element into the serif, add .font-serif. */
+   back to DM Sans. To opt a non-h1 element into the serif, add .font-serif.
+   Exception: the large case studies use the Figma case template (.case-*, at the
+   end of this file), where H2, H3 and the next-project title are serif too. */
 .font-display {
   font-family: "DM Sans", system-ui, sans-serif;
   font-weight: 700;
@@ -1188,4 +1190,364 @@ h1.font-display,
 
 .mini-logo-demo {
   font-family: 'EB Garamond', serif;
+}
+
+/* ==========================================================================
+   CASE STUDY TEMPLATE (main projects)
+   Built from the Figma template "Case study — mal" and its rules. Copy the
+   markup from templates/case-study.html. Fixed top: Intro → hero → At a glance.
+   Numbered chapters: 01 Context and 02 My role first, Reflection last.
+   Fixed bottom: Next project, then the global contact block.
+   ========================================================================== */
+:root {
+  --case-ink: #172412;
+  --case-green: #276F27;
+  --case-lime: #8ECA3C;
+  --case-cream: #F4F1EB;
+  --case-muted: rgba(23, 36, 18, 0.72);
+  --case-rule: rgba(23, 36, 18, 0.25);
+
+  /* Case / Background: one background per case, never switched between sections.
+     Default is Cream. Neutral (Paper White) is the exception for projects whose
+     own colours clash with cream, such as the cool blues of 1881 Søke: add
+     .case-bg-neutral next to .case-page on <body>, or .case-bg-framed for white
+     inside the 1440 frame and cream outside it. Dark sections (Intro,
+     Statement, Next project) are always Deep Forest whatever the background. */
+  --case-bg-default: var(--case-cream);
+  --case-bg-neutral: #FFFFFF;
+  --case-bg: var(--case-bg-default);
+
+  /* Case / Accent: chapter kickers and small labels on the light background.
+     Default Forest Green; a case may use its project's main colour instead if it
+     has at least 4.5:1 contrast against the background. Dark sections keep lime. */
+  --case-accent: var(--case-green);
+
+  --case-content: 1200px;   /* content width */
+  --case-bleed: 1440px;     /* full-bleed width */
+  --case-gutter: clamp(24px, 8.333vw, 120px);
+
+  /* Text styles "Case /" from Figma. Desktop values at 1440 wide; the clamp
+     floors are the mobile sizes. */
+  --case-h1-font: "DM Serif Display", Georgia, serif;
+  --case-h1-size: clamp(48px, 6.667vw, 96px);
+  --case-h1-lh: 1;
+  --case-h2-font: "DM Serif Display", Georgia, serif;
+  --case-h2-size: clamp(36px, 3.889vw, 56px);
+  --case-h2-lh: 1.05;
+  --case-h3-font: "DM Serif Display", Georgia, serif;
+  --case-h3-size: clamp(24px, 1.944vw, 28px);
+  --case-h3-lh: 1.2;
+  --case-lead-size: clamp(19px, 1.528vw, 22px);
+  --case-lead-lh: 1.5;
+  --case-body-size: clamp(17px, 1.319vw, 19px);
+  --case-body-lh: 1.55;
+  --case-meta-size: 17px;
+  --case-meta-lh: 1.4;
+  --case-label-size: 14px;
+  --case-label-lh: 1.4;
+  --case-caption-size: 15px;
+  --case-caption-lh: 1.4;
+}
+
+/* Text styles */
+.case-h1, .case-h2, .case-h3 { font-weight: 400; letter-spacing: 0; overflow-wrap: break-word; }
+.case-h1 { font-family: var(--case-h1-font); font-size: var(--case-h1-size); line-height: var(--case-h1-lh); }
+.case-h2 { font-family: var(--case-h2-font); font-size: var(--case-h2-size); line-height: var(--case-h2-lh); }
+.case-h3 { font-family: var(--case-h3-font); font-size: var(--case-h3-size); line-height: var(--case-h3-lh); }
+.case-lead { font-family: "DM Sans", sans-serif; font-size: var(--case-lead-size); line-height: var(--case-lead-lh); }
+.case-body { font-family: "DM Sans", sans-serif; font-size: var(--case-body-size); line-height: var(--case-body-lh); }
+.case-meta { font-family: "DM Sans", sans-serif; font-size: var(--case-meta-size); line-height: var(--case-meta-lh); }
+.case-label { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: var(--case-label-size); line-height: var(--case-label-lh); overflow-wrap: break-word; }
+.case-caption { font-family: "DM Sans", sans-serif; font-style: italic; font-size: var(--case-caption-size); line-height: var(--case-caption-lh); color: var(--case-muted); }
+
+/* Page background and accent (tokens above). */
+.case-page { background-color: var(--case-bg); }
+.case-bg-neutral { --case-bg: var(--case-bg-neutral); }
+/* Framed: Paper White inside the 1440 frame and Cream outside it, so on screens
+   wider than 1440 the project reads as a white sheet on the cream page. Narrower
+   screens are all frame and look like Neutral. Use instead of .case-bg-neutral. */
+.case-bg-framed {
+  --case-bg: var(--case-bg-neutral);
+  background-image: linear-gradient(to right,
+    var(--case-cream) calc(50% - var(--case-bleed) / 2),
+    var(--case-bg-neutral) 0 calc(50% + var(--case-bleed) / 2),
+    var(--case-cream) 0);
+}
+.case-accent { color: var(--case-accent); }
+
+/* Layout */
+.case-wrap {
+  max-width: calc(var(--case-content) + 2 * var(--case-gutter));
+  margin-inline: auto;
+  padding-inline: var(--case-gutter);
+}
+/* Running text sits in a 760 column; paragraphs and lists get even spacing. */
+.case-flow { max-width: 760px; }
+.case-flow > * + * { margin-top: 1.25em; }
+.case-list { padding-left: 1.25em; list-style: disc; }
+.case-list > li + li { margin-top: 0.5em; }
+.case-list li::marker { color: var(--case-accent); }
+
+/* Case / Intro: fixed top, always the same five metadata fields in order. */
+.case-intro { position: relative; overflow: hidden; background: var(--case-ink); color: var(--case-cream); }
+.case-intro__inner {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
+  padding-top: 32px; padding-bottom: 64px;
+}
+.case-intro__back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.case-intro__label { color: var(--case-lime); }
+.case-intro .case-h1 { max-width: 1100px; }
+.case-intro .case-lead { max-width: 760px; }
+.case-intro__meta {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px; width: 100%; padding-top: 16px;
+}
+.case-intro__meta dt { color: var(--case-lime); }
+.case-intro__meta dd { margin-top: 6px; }
+@media (min-width: 768px) {
+  .case-intro__inner { padding-top: 48px; padding-bottom: 96px; }
+  .case-intro__back { margin-bottom: 40px; }
+  .case-intro__meta { grid-template-columns: repeat(5, minmax(0, 220px)); padding-top: 40px; }
+}
+
+/* Case / Media. Full bleed (1440): 1-up 16:9, 2-up and 3-up squares, no gaps.
+   Add --natural to keep an image's own proportions instead of cropping.
+   Content width (1200) uses .case-figure with an italic caption. */
+.case-bleed { max-width: var(--case-bleed); margin-inline: auto; }
+.case-bleed img, .case-bleed-row img, .case-figure img { display: block; width: 100%; height: auto; }
+.case-bleed:not(.case-bleed--natural) img { aspect-ratio: 16 / 9; object-fit: cover; }
+.case-bleed-row { display: grid; grid-template-columns: 1fr; max-width: var(--case-bleed); margin-inline: auto; }
+.case-bleed-row img { aspect-ratio: 1 / 1; object-fit: cover; }
+@media (min-width: 768px) {
+  .case-bleed-row--2 { grid-template-columns: repeat(2, 1fr); }
+  .case-bleed-row--3 { grid-template-columns: repeat(3, 1fr); }
+}
+/* 4-up: small, simple squares (360 × 360 at 1440). Two across on mobile, four from md. */
+.case-bleed-row--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+  .case-bleed-row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.case-bleed figcaption { padding: 12px var(--case-gutter) 0; }
+.case-bleed-row figcaption { padding: 12px 24px 0; }
+.case-figure figcaption { margin-top: 12px; }
+.case-figure--framed img { border: 1px solid rgba(23, 36, 18, 0.15); }
+
+/* Case / Collage: several images at content width, in rows of equal height.
+   Each figure keeps its own proportions: set --ar (width / height as one number,
+   e.g. 1.3333 for 4:3; "4 / 3" breaks flex-grow) on it, and
+   flex-grow by that ratio makes every image in a row the same height. Up to
+   three images per row; start a new .case-collage__row for more. Stacks on mobile. */
+.case-collage { display: flex; flex-direction: column; gap: 16px; }
+.case-collage__row { display: flex; flex-direction: column; gap: 16px; }
+.case-collage img { aspect-ratio: var(--ar, 1); object-fit: cover; }
+@media (min-width: 768px) {
+  .case-collage, .case-collage__row { gap: 24px; }
+  .case-collage__row { flex-direction: row; align-items: flex-start; }
+  .case-collage__row > figure { flex: var(--ar, 1) 1 0; min-width: 0; }
+}
+
+/* Case / Media, panel: a flat illustration (SVG) centred on a colour field.
+   Square by default. --panel sets the colour, --fig the figure's width. */
+.case-panel {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1 / 1; background: var(--panel, #E0EEFF);
+}
+.case-bleed-row .case-panel img,
+.case-panel img { width: var(--fig, 80%); height: auto; aspect-ratio: auto; object-fit: contain; }
+
+/* Case / Media, full bleed with mixed formats (a 16:9 clip beside a 1:1 one):
+   every item shares one height, no gaps. Set --ar (width / height as one number)
+   on each figure. Stacks on mobile. */
+.case-bleed-row--fit { display: flex; flex-direction: column; }
+.case-bleed-row--fit img,
+.case-bleed-row--fit video { aspect-ratio: var(--ar, 1); object-fit: cover; }
+@media (min-width: 768px) {
+  .case-bleed-row--fit { flex-direction: row; }
+  .case-bleed-row--fit > figure { flex: var(--ar, 1) 1 0; min-width: 0; }
+}
+
+/* Case / Media, band: square media that must not be cropped to 16:9, centred on
+   a full-bleed 16:9 band. --band is the band's background; match it to the
+   media's own edges so the two read as one picture. Below md the media simply
+   fills the width. */
+.case-band { max-width: var(--case-bleed); margin-inline: auto; background: var(--band, var(--case-ink)); }
+.case-band > video, .case-band > img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+@media (min-width: 768px) {
+  .case-band { display: flex; justify-content: center; aspect-ratio: 16 / 9; }
+  .case-band > video, .case-band > img { width: auto; height: 100%; }
+}
+
+/* Case / Media, pan: a tall image (a map, an illustration, a long page) in a fixed
+   16:9 window at content width. It opens at the top and the visitor scrolls inside
+   the window to move through it. Make the window a focusable region (tabindex="0",
+   role="region", aria-label) so keyboard users can scroll it as well. */
+.case-pan {
+  aspect-ratio: 16 / 9;
+  overflow-x: hidden; overflow-y: auto;
+  background: var(--pan-bg, transparent);
+  border: 1px solid rgba(23, 36, 18, 0.15);
+  scrollbar-width: thin; scrollbar-color: rgba(23, 36, 18, 0.35) transparent;
+}
+.case-pan:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 3px; }
+.case-pan img { display: block; width: 100%; height: auto; }
+
+/* Full-bleed pan with autopan (data-autopan + case-pan.js): the image glides slowly
+   up and down on its own. While it plays the window does not scroll, so the wheel
+   and swipes keep scrolling the page. The pause button stops it and hands control
+   to the visitor (.is-manual: scrollable). Reduced motion starts paused. */
+.case-pan-wrap { position: relative; max-width: var(--case-bleed); margin-inline: auto; }
+.case-pan--bleed { border: 0; scrollbar-width: none; }
+.case-pan--bleed::-webkit-scrollbar { display: none; }
+.case-pan[data-autopan]:not(.is-manual) { overflow-y: hidden; }
+.case-pan__toggle {
+  position: absolute; right: 12px; bottom: 12px; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 9999px; cursor: pointer;
+  background: rgba(23, 36, 18, 0.78); color: #F4F1EB;
+  border: 1px solid rgba(244, 241, 235, 0.3);
+  transition: background 0.25s ease;
+}
+.case-pan__toggle:hover { background: rgba(23, 36, 18, 0.95); }
+.case-pan__toggle:focus-visible { outline: 2px solid #B8DC12; outline-offset: 3px; }
+.case-pan__toggle[hidden] { display: none; }
+.case-pan__toggle .icon-play { display: none; }
+.case-pan__toggle.is-paused .icon-play { display: block; }
+.case-pan__toggle.is-paused .icon-pause { display: none; }
+@media (min-width: 768px) { .case-pan__toggle { right: 24px; bottom: 24px; } }
+
+/* Video in any media slot. Muted, playsinline, controls and a poster always;
+   autoplay is handled by case-video.js (data-autoplay), never by the autoplay
+   attribute. */
+.case-video { display: block; width: 100%; height: auto; background: var(--case-ink); object-fit: cover; }
+/* Pale clips (2D on light colours) get no dark backdrop: at fractional sizes a
+   hairline of it would show along the edges. */
+.case-video--light { background: transparent; }
+
+/* Pause/play button on autoplaying clips. case-video.js wraps each clip in
+   .case-video-wrap, which takes the clip's place without changing the layout,
+   and swaps the browser's controls for the button (not with reduced motion).
+   The disc is small; the button around it is the 44 × 44 target. */
+.case-video-wrap { position: relative; }
+.case-band > .case-video-wrap { aspect-ratio: 1 / 1; }
+.case-band > .case-video-wrap > .case-video { height: 100%; }
+@media (min-width: 768px) {
+  .case-band > .case-video-wrap { height: 100%; }
+}
+.case-video__toggle {
+  position: absolute; right: 6px; bottom: 6px; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9999px;
+  background: transparent; color: #F4F1EB; cursor: pointer;
+}
+.case-video__disc {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 9999px;
+  background: rgba(23, 36, 18, 0.6);
+  border: 1px solid rgba(244, 241, 235, 0.25);
+  transition: background 0.2s ease;
+}
+.case-video__toggle:hover .case-video__disc { background: rgba(23, 36, 18, 0.88); }
+/* Two-tone ring: visible on light and dark clips alike. The transparent outline
+   shows in forced-colours mode, where box-shadow is dropped. */
+.case-video__toggle:focus-visible { outline: 2px solid transparent; }
+.case-video__toggle:focus-visible .case-video__disc {
+  background: rgba(23, 36, 18, 0.88);
+  box-shadow: 0 0 0 2px #F4F1EB, 0 0 0 4px #172412;
+}
+.case-video__toggle .icon-play { display: none; }
+.case-video__toggle.is-paused .icon-play { display: block; }
+.case-video__toggle.is-paused .icon-pause { display: none; }
+@media (min-width: 768px) { .case-video__toggle { right: 10px; bottom: 10px; } }
+
+/* Case / Compare: columns that pair a flat 2D panel with its 3D render (or any
+   before and after). Full bleed, no gaps: two columns on mobile and tablet, --cols
+   (default 4) from 1024. A column without a render lets its panel fill the
+   height (.case-panel--fill) until the render exists. */
+.case-compare {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px;
+  max-width: var(--case-bleed); margin-inline: auto;
+}
+.case-compare__col { display: flex; flex-direction: column; margin: 0; }
+.case-compare__label { padding: 0 0 12px 16px; }
+.case-compare__col > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.case-compare .case-panel--fill { flex: 1 1 auto; aspect-ratio: auto; }
+@media (min-width: 768px) { .case-compare__label { padding: 0 0 16px 24px; } }
+@media (min-width: 1024px) {
+  .case-compare { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); row-gap: 0; }
+}
+
+/* Case / Swatches: a project's palette, one swatch per colour with name, HEX and
+   what the colour is used for. Full bleed, no gaps. --swatch sets the colour;
+   add .case-swatch--light to a near-white swatch so it shows on the background. */
+.case-swatches {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: var(--case-bleed); margin-inline: auto;
+}
+.case-swatch { padding-bottom: 24px; }
+.case-swatch__chip { aspect-ratio: 4 / 3; background: var(--swatch); }
+.case-swatch--light .case-swatch__chip { box-shadow: inset 0 0 0 1px rgba(23, 36, 18, 0.15); }
+.case-swatch__text { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 0; }
+.case-swatch__hex { color: rgba(23, 36, 18, 0.75); }
+@media (min-width: 640px) { .case-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .case-swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .case-swatch__chip { aspect-ratio: 2 / 3; }
+  .case-swatch__text { padding: 16px 20px 0; }
+}
+
+/* Case / At a glance: three-line summary right after the hero. */
+.case-glance { padding-top: 64px; padding-bottom: 24px; }
+.case-glance > .case-label { color: var(--case-accent); }
+.case-glance__cols { display: grid; gap: 32px; margin-top: 24px; }
+.case-glance__col { border-top: 1px solid var(--case-rule); padding-top: 20px; }
+.case-glance__col .case-body { margin-top: 12px; }
+@media (min-width: 768px) {
+  .case-glance { padding-top: 96px; }
+  .case-glance__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}
+
+/* Case / Chapter header: opens every numbered chapter. Kicker "NN · Name",
+   heading a short statement ending with a full stop, optional body. */
+.case-chapter { display: flex; flex-direction: column; gap: 24px; padding-top: 80px; padding-bottom: 40px; }
+.case-chapter__title { max-width: 620px; }
+.case-chapter__kicker { color: var(--case-accent); margin-bottom: 16px; }
+.case-chapter__body { max-width: 500px; }
+@media (min-width: 768px) {
+  .case-chapter { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 40px; padding-top: 120px; padding-bottom: 64px; }
+}
+
+/* H3 subsection inside a chapter (research, constraints, iterations…). */
+.case-sub { margin-top: 64px; }
+.case-sub > .case-label { color: var(--case-accent); }
+.case-sub > .case-label + .case-h3 { margin-top: 12px; }
+.case-sub > .case-h3 + * { margin-top: 16px; }
+
+/* Case / Statement (optional): one dark full-width pause, at most once per case
+   and only when a long case needs it, for its most important point: a key
+   insight, a quote or one showcase moment. Never decoration, never a fixed part
+   of the template. Short cases (like 1881 Søke) do without. */
+.case-statement { position: relative; overflow: hidden; background: var(--case-ink); color: var(--case-cream); }
+.case-statement__inner { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 80px; }
+.case-statement__label { color: var(--case-lime); }
+.case-statement .case-h2 { max-width: 900px; margin-top: 16px; }
+.case-statement .case-lead { max-width: 760px; margin-top: 24px; color: rgba(244, 241, 235, 0.85); }
+@media (min-width: 768px) {
+  .case-statement__inner { padding-top: 120px; padding-bottom: 120px; }
+}
+
+/* Case / Next project: fixed bottom, before the global contact block. */
+.case-next { position: relative; overflow: hidden; background: var(--case-ink); color: var(--case-cream); }
+.case-next__inner {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  padding-top: 72px; padding-bottom: 72px;
+}
+.case-next__label { color: var(--case-lime); }
+.case-next__link { display: inline-flex; align-items: center; gap: 24px; }
+.case-next__link .arrow { color: var(--case-lime); font-family: var(--case-h2-font); font-size: var(--case-h2-size); line-height: var(--case-h2-lh); }
+.case-next__link:focus-visible { outline: 2px solid #B8DC12; outline-offset: 6px; }
+.case-next__back { display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 768px) {
+  .case-next__inner { padding-top: 96px; padding-bottom: 96px; }
 }
