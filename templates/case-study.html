@@ -66,6 +66,17 @@
   · .case-bleed-row--fit: full-bleed row of mixed formats at one height (--ar).
   · .case-bleed-row--4: four small squares across from md, two across on mobile.
   · .case-band: square media centred on a 16:9 band (--band) instead of cropped.
+  · .case-quote: a sentence from the text lifted out as a pull quote.
+  · .case-points (--3, --4): short points in a row, each under a rule.
+  · .case-notes (--3): user goal / design rationale / key UI elements under a screen.
+  · .case-pair (inside .case-wrap): two screens side by side in content width,
+    equal columns 24 px apart, each with h3, caption and notes. Never cropped.
+    Shown in use on magmark.html.
+  · Chapter headers: .case-chapter__title is display: contents, so put .reveal
+    on the kicker and the h2, never on the wrapper.
+  · .case-strip: small flat SVGs in one long row on alternating panels
+    (--strip-a, --strip-b), all at one scale (--w = viewBox width per figure);
+    scrolls sideways below lg.
   · .case-pan: a tall image in a fixed 16:9 window that scrolls vertically
     (tabindex="0" role="region" aria-label="…" on the window). Add data-autopan,
     .case-pan--bleed, a .case-pan-wrap around it, a .case-pan__toggle button and

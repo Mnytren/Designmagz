@@ -69,8 +69,19 @@
   var lastFocus = null;
   var isOpen = false;
 
-  /* data-full names a bigger file for the viewer than the page itself needs. */
+  /* data-full names a bigger file for the viewer than the page itself needs.
+     Inside a <picture>, a <source> that won (a mobile version, say) is a
+     different image, so the viewer shows that one rather than data-full. */
+  function fromSource(img) {
+    if (!img.currentSrc || !img.parentNode || img.parentNode.nodeName !== 'PICTURE') return false;
+    var own = [img.getAttribute('src') || ''].concat((img.getAttribute('srcset') || '').split(','));
+    return !own.some(function (c) {
+      var u = c.trim().split(/\s+/)[0];
+      return u && img.currentSrc.indexOf(u.replace(/^\.?\//, '')) !== -1;
+    });
+  }
   function sourceFor(img) {
+    if (fromSource(img)) return img.currentSrc;
     return img.getAttribute('data-full') || img.currentSrc || img.src;
   }
 

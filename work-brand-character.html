@@ -200,9 +200,9 @@
   <!-- ============ 01 CONTEXT ============ -->
   <section aria-labelledby="ch-01">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">01 &middot; Context</p>
-        <h2 id="ch-01" class="case-h2">Where S&oslash;ke started.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">01 &middot; Context</p>
+        <h2 id="ch-01" class="case-h2 reveal" style="transition-delay: 60ms;">Where S&oslash;ke started.</h2>
       </div>
       <!-- USIKKER: Figma says "designed in 2D by [navn] as 1881's friendly search
            robot". The name is left out until it is confirmed; put "by [name]" back
@@ -253,9 +253,9 @@
   <!-- ============ 02 MY ROLE ============ -->
   <section aria-labelledby="ch-02">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">02 &middot; My role</p>
-        <h2 id="ch-02" class="case-h2">Growing the cast, carefully.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">02 &middot; My role</p>
+        <h2 id="ch-02" class="case-h2 reveal" style="transition-delay: 60ms;">Growing the cast, carefully.</h2>
       </div>
       <!-- USIKKER: Figma says "Søke was first designed in 2D by [navn]." The name is
            left out until it is confirmed; put "by [name]" back after "in 2D". -->
@@ -284,9 +284,9 @@
   <!-- ============ 03 VERSIONS ============ -->
   <section aria-labelledby="ch-03">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">03 &middot; Versions</p>
-        <h2 id="ch-03" class="case-h2">Same character, new jobs.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">03 &middot; Versions</p>
+        <h2 id="ch-03" class="case-h2 reveal" style="transition-delay: 60ms;">Same character, new jobs.</h2>
       </div>
       <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
         I extended S&oslash;ke into versions for specific parts of 1881&rsquo;s services and modelled each one in 3D. The theme changes; the character doesn&rsquo;t.
@@ -329,9 +329,9 @@
   <!-- ============ 04 IN MOTION ============ -->
   <section aria-labelledby="ch-04">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">04 &middot; In motion</p>
-        <h2 id="ch-04" class="case-h2">Bringing S&oslash;ke to life.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">04 &middot; In motion</p>
+        <h2 id="ch-04" class="case-h2 reveal" style="transition-delay: 60ms;">Bringing S&oslash;ke to life.</h2>
       </div>
       <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
         Motion gives the character a personality that stills can&rsquo;t. S&oslash;ke now moves in both 3D and 2D, from cinematic scenes to short, playful clips for social media.
@@ -439,9 +439,9 @@
   <!-- ============ 05 COLOUR ============ -->
   <section aria-labelledby="ch-05">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">05 &middot; Colour</p>
-        <h2 id="ch-05" class="case-h2">A palette that travels.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">05 &middot; Colour</p>
+        <h2 id="ch-05" class="case-h2 reveal" style="transition-delay: 60ms;">A palette that travels.</h2>
       </div>
       <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
         A shared colour system keeps the character consistent across 2D, 3D, screen and print.
@@ -543,14 +543,35 @@
         </video>
       </figure>
     </div>
+
+    <!-- Simple 2D versions in one long row straight under the clips, on alternating
+         light blues. --w is each SVG's viewBox width, so all are drawn at the same
+         scale on one ground line (see .case-strip). Scrolls sideways below lg. -->
+    <div class="case-strip" style="--strip-a: #CAE7FF; --strip-b: #F3FAFF;">
+      <figure style="--w: 215.12;">
+        <img src="assets/brand-character/soeke-2d-variant-1.svg" data-no-zoom alt="A purple version of S&oslash;ke with eyelashes and a bow-shaped key on top" width="215" height="263" loading="lazy" decoding="async" />
+      </figure>
+      <figure style="--w: 443.16;">
+        <img src="assets/brand-character/soeke-2d-variant-2.svg" data-no-zoom alt="S&oslash;ke in headphones with a game controller in each hand, next to a smiling console sending out a wireless signal" width="443" height="274" loading="lazy" decoding="async" />
+      </figure>
+      <figure style="--w: 194.59;">
+        <img src="assets/brand-character/soeke-2d-variant-3.svg" data-no-zoom alt="S&oslash;ke running in orange trainers and a headband, winking, with sweat flying off" width="195" height="271" loading="lazy" decoding="async" />
+      </figure>
+      <figure style="--w: 565.39;">
+        <img src="assets/brand-character/soeke-2d-variant-4.svg" data-no-zoom alt="Two versions of S&oslash;ke giving each other a high five, each holding a table tennis paddle; one wears a cap" width="565" height="285" loading="lazy" decoding="async" />
+      </figure>
+      <figure style="--w: 283.96;">
+        <img src="assets/brand-character/soeke-2d-variant-5.svg" data-no-zoom alt="S&oslash;ke in a sun hat and sunglasses on a little beach, between a palm tree and a surfboard" width="284" height="372" loading="lazy" decoding="async" />
+      </figure>
+    </div>
   </section>
 
   <!-- ============ 06 APPLICATIONS ============ -->
   <section aria-labelledby="ch-06">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">06 &middot; Applications</p>
-        <h2 id="ch-06" class="case-h2">S&oslash;ke at work.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">06 &middot; Applications</p>
+        <h2 id="ch-06" class="case-h2 reveal" style="transition-delay: 60ms;">S&oslash;ke at work.</h2>
       </div>
       <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
         From the 1881 API pages to a roll-up at a trade fair, the character carries the brand across digital and physical spaces.
@@ -614,9 +635,9 @@
   <!-- ============ 07 REFLECTION ============ -->
   <section aria-labelledby="ch-07">
     <div class="case-wrap case-chapter">
-      <div class="case-chapter__title reveal">
-        <p class="case-label case-chapter__kicker">07 &middot; Reflection</p>
-        <h2 id="ch-07" class="case-h2">Creativity within constraints.</h2>
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">07 &middot; Reflection</p>
+        <h2 id="ch-07" class="case-h2 reveal" style="transition-delay: 60ms;">Creativity within constraints.</h2>
       </div>
       <!-- USIKKER: the last sentence is a draft. Figma has "[Where Søke is in use
            today, and what comes next.]"; the draft is adapted from the old page:
@@ -657,7 +678,7 @@
       <div class="md:grid md:grid-cols-12 md:gap-12 md:items-center">
         <div class="md:col-span-7 reveal">
           <p class="eyebrow text-acid">Contact</p>
-          <h2 class="font-display text-4xl md:text-6xl mt-4 leading-tight">Send me a field note.</h2>
+          <h2 class="font-display font-serif text-4xl md:text-6xl mt-4 leading-tight">Send me a field note.</h2>
           <p class="mt-8 text-cream/75 max-w-xl leading-[1.8]">
             Feel free to say hello. I love hearing about ideas, products, experiments,
             side projects, the weather and so on.

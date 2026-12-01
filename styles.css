@@ -27,7 +27,9 @@ body {
    .font-display (h2/h3, nav links, pull quotes, labels, the wordmark) falls
    back to DM Sans. To opt a non-h1 element into the serif, add .font-serif.
    Exception: the large case studies use the Figma case template (.case-*, at the
-   end of this file), where H2, H3 and the next-project title are serif too. */
+   end of this file), where H2, the statement and the next-project title are
+   serif too; case H3 and smaller are DM Sans. The footer's "Send me a field
+   note." is a large section heading and carries .font-serif. */
 .font-display {
   font-family: "DM Sans", system-ui, sans-serif;
   font-weight: 700;
@@ -1234,9 +1236,10 @@ h1.font-display,
   --case-h2-font: "DM Serif Display", Georgia, serif;
   --case-h2-size: clamp(36px, 3.889vw, 56px);
   --case-h2-lh: 1.05;
-  --case-h3-font: "DM Serif Display", Georgia, serif;
-  --case-h3-size: clamp(24px, 1.944vw, 28px);
-  --case-h3-lh: 1.2;
+  /* Only H1 and H2 are serif; H3 and smaller use DM Sans for legibility. */
+  --case-h3-font: "DM Sans", system-ui, sans-serif;
+  --case-h3-size: clamp(22px, 1.8vw, 26px);
+  --case-h3-lh: 1.25;
   --case-lead-size: clamp(19px, 1.528vw, 22px);
   --case-lead-lh: 1.5;
   --case-body-size: clamp(17px, 1.319vw, 19px);
@@ -1250,10 +1253,10 @@ h1.font-display,
 }
 
 /* Text styles */
-.case-h1, .case-h2, .case-h3 { font-weight: 400; letter-spacing: 0; overflow-wrap: break-word; }
+.case-h1, .case-h2 { font-weight: 400; letter-spacing: 0; overflow-wrap: break-word; }
 .case-h1 { font-family: var(--case-h1-font); font-size: var(--case-h1-size); line-height: var(--case-h1-lh); }
 .case-h2 { font-family: var(--case-h2-font); font-size: var(--case-h2-size); line-height: var(--case-h2-lh); }
-.case-h3 { font-family: var(--case-h3-font); font-size: var(--case-h3-size); line-height: var(--case-h3-lh); }
+.case-h3 { font-family: var(--case-h3-font); font-size: var(--case-h3-size); line-height: var(--case-h3-lh); font-weight: 700; letter-spacing: -0.015em; overflow-wrap: break-word; }
 .case-lead { font-family: "DM Sans", sans-serif; font-size: var(--case-lead-size); line-height: var(--case-lead-lh); }
 .case-body { font-family: "DM Sans", sans-serif; font-size: var(--case-body-size); line-height: var(--case-body-lh); }
 .case-meta { font-family: "DM Sans", sans-serif; font-size: var(--case-meta-size); line-height: var(--case-meta-lh); }
@@ -1331,6 +1334,8 @@ h1.font-display,
 .case-bleed figcaption { padding: 12px var(--case-gutter) 0; }
 .case-bleed-row figcaption { padding: 12px 24px 0; }
 .case-figure figcaption { margin-top: 12px; }
+/* <picture> (e.g. a mobile version of a screen under 768 px) behaves like the image. */
+.case-figure picture, .case-bleed picture { display: block; }
 .case-figure--framed img { border: 1px solid rgba(23, 36, 18, 0.15); }
 
 /* Case / Collage: several images at content width, in rows of equal height.
@@ -1365,6 +1370,29 @@ h1.font-display,
 @media (min-width: 768px) {
   .case-bleed-row--fit { flex-direction: row; }
   .case-bleed-row--fit > figure { flex: var(--ar, 1) 1 0; min-width: 0; }
+}
+
+/* Case / Media, strip: small flat illustrations in one long full-bleed row on
+   alternating panels (--strip-a, --strip-b). Set --w on each figure to its SVG's
+   viewBox width: panels grow by it, so every drawing is shown at the same scale,
+   standing on one shared ground line. Below lg the row keeps a fixed scale and
+   scrolls sideways instead of shrinking the drawings. */
+.case-strip {
+  --strip-pad: 80; /* side space per figure, in SVG units */
+  display: flex; max-width: var(--case-bleed); margin-inline: auto;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin;
+}
+.case-strip > figure {
+  display: flex; align-items: flex-end; justify-content: center;
+  flex: 0 0 calc((var(--w) + var(--strip-pad)) * 0.55px);
+  padding-block: clamp(16px, 3vw, 44px);
+  background: var(--strip-a); scroll-snap-align: start;
+}
+.case-strip > figure:nth-child(even) { background: var(--strip-b); }
+.case-strip img { display: block; width: calc(100% * var(--w) / (var(--w) + var(--strip-pad))); height: auto; }
+@media (min-width: 1024px) {
+  .case-strip { overflow-x: visible; }
+  .case-strip > figure { flex: calc(var(--w) + var(--strip-pad)) 1 0; min-width: 0; }
 }
 
 /* Case / Media, band: square media that must not be cropped to 16:9, centred on
@@ -1501,27 +1529,99 @@ h1.font-display,
 .case-glance > .case-label { color: var(--case-accent); }
 .case-glance__cols { display: grid; gap: 32px; margin-top: 24px; }
 .case-glance__col { border-top: 1px solid var(--case-rule); padding-top: 20px; }
-.case-glance__col .case-body { margin-top: 12px; }
 @media (min-width: 768px) {
   .case-glance { padding-top: 96px; }
   .case-glance__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 }
 
 /* Case / Chapter header: opens every numbered chapter. Kicker "NN · Name",
-   heading a short statement ending with a full stop, optional body. */
-.case-chapter { display: flex; flex-direction: column; gap: 24px; padding-top: 80px; padding-bottom: 40px; }
-.case-chapter__title { max-width: 620px; }
+   heading a short statement ending with a full stop, optional body.
+   A grid: the kicker stands alone in row 1; the heading (column 1) and the body
+   (column 2) share row 2 on one baseline, so the first line of the body sits on
+   the first line of the heading. .case-chapter__title is display: contents, so
+   its kicker and heading are the grid items: put .reveal on them, never on the
+   wrapper (a wrapper without a box is never revealed). One column on mobile. */
+.case-chapter { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 80px; padding-bottom: 40px; }
+.case-chapter__title { display: contents; }
 .case-chapter__kicker { color: var(--case-accent); margin-bottom: 16px; }
-.case-chapter__body { max-width: 500px; }
+.case-chapter .case-h2 { max-width: 620px; }
+.case-chapter__body { max-width: 500px; margin-top: 24px; }
 @media (min-width: 768px) {
-  .case-chapter { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 40px; padding-top: 120px; padding-bottom: 64px; }
+  .case-chapter {
+    grid-template-columns: minmax(0, 620px) minmax(0, 500px);
+    justify-content: space-between; align-items: baseline; column-gap: 40px;
+    padding-top: 120px; padding-bottom: 64px;
+  }
+  .case-chapter__kicker { grid-column: 1 / -1; grid-row: 1; }
+  .case-chapter .case-h2 { grid-column: 1; grid-row: 2; }
+  .case-chapter__body { grid-column: 2; grid-row: 2; margin-top: 0; }
 }
 
 /* H3 subsection inside a chapter (research, constraints, iterations…). */
 .case-sub { margin-top: 64px; }
 .case-sub > .case-label { color: var(--case-accent); }
-.case-sub > .case-label + .case-h3 { margin-top: 12px; }
-.case-sub > .case-h3 + * { margin-top: 16px; }
+
+/* The one source of spacing around .case-h3 (after .case-flow, so it wins there):
+   more air above an H3, less below, so the heading belongs to its own text. Don't
+   add margin utilities to an H3 or to the element right after it. */
+:not(.case-label) + .case-h3 { margin-top: 48px; }
+.case-label + .case-h3 { margin-top: 12px; }
+.case-h3 + * { margin-top: 12px; }
+
+/* Pull quote inside running text: a sentence from the text, lifted out. */
+.case-quote {
+  border-left: 3px solid var(--case-accent); padding-left: 24px;
+  /* Quotes stay serif on purpose, at the old H3 size. */
+  font-family: "DM Serif Display", Georgia, serif; font-size: clamp(24px, 1.944vw, 28px); line-height: 1.2;
+}
+.case-flow > .case-quote, .case-flow > .case-quote + * { margin-top: 2rem; }
+@media (min-width: 768px) { .case-quote { padding-left: 32px; } }
+
+/* Short points in a row (criteria, constraints, checks), each under a rule.
+   --3 and --4 set the columns from lg; two across from sm. */
+.case-points { display: grid; gap: 32px 24px; margin-top: 32px; }
+.case-points > * { border-top: 1px solid var(--case-rule); padding-top: 20px; }
+.case-points > * > .case-label + * { margin-top: 8px; }
+@media (min-width: 640px) { .case-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .case-points--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-points--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Notes under a screen: user goal, design rationale, key UI elements. --3 puts
+   them in three columns from md; without it they stack (for half-width screens). */
+.case-notes { display: grid; gap: 24px; margin-top: 24px; }
+/* Case / Overline: the notes' field labels, with a thin rule above each field. */
+.case-notes dt {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--case-accent);
+  padding-top: 16px;
+  border-top: 1px solid var(--case-rule);
+}
+.case-notes dt + dd { margin-top: 12px; }
+@media (min-width: 768px) {
+  .case-notes { margin-top: 32px; }
+  .case-notes--3 { grid-template-columns: 3fr 5fr 4fr; gap: 40px; }
+}
+
+/* Case / Media, pair: two screens side by side in content width (inside a
+   .case-wrap), two equal columns 24 px apart, each screen in its own proportions
+   (never cropped), with its h3 above and caption and .case-notes below. The
+   articles are display: contents from md, so the headings share a row and so do
+   the notes; put .reveal on the h3, figure and notes, not on the article. Stacks
+   on mobile, each screen with its own heading and notes. */
+.case-pair { display: grid; row-gap: 64px; }
+@media (min-width: 768px) {
+  .case-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column; column-gap: 24px; row-gap: 0; align-items: start;
+  }
+  .case-pair > article { display: contents; }
+}
 
 /* Case / Statement (optional): one dark full-width pause, at most once per case
    and only when a long case needs it, for its most important point: a key
@@ -1550,4 +1650,12 @@ h1.font-display,
 .case-next__back { display: inline-flex; align-items: center; gap: 8px; }
 @media (min-width: 768px) {
   .case-next__inner { padding-top: 96px; padding-bottom: 96px; }
+}
+
+/* The global contact footer on case pages: its inner container takes .case-wrap's
+   width and side margins, so "Send me a field note" starts on the same line as
+   "Next project" and the rest of the case (x = 120 at 1440). */
+.case-page #contact > .max-w-6xl {
+  max-width: calc(var(--case-content) + 2 * var(--case-gutter));
+  padding-inline: var(--case-gutter);
 }
