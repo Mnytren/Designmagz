@@ -57,6 +57,9 @@
     /* Case / Accent: Magmark's own red, 4.59:1 on cream. Light background only;
        the dark sections (Intro, Statement, Next project) keep lime. */
     .case-page { --case-accent: #C2410C; }
+    /* Hero: extra air above and below, in the image's own peach (#FBE8DE),
+       so the padding reads as part of the picture. */
+    .magmark-hero { background: #FBE8DE; padding-block: clamp(24px, 5vw, 72px); }
   </style>
 </head>
 <body class="case-page text-forest-deep antialiased">
@@ -152,7 +155,7 @@
   <!-- ============ HERO (full bleed 1440 × 810) ============ -->
   <!-- The file is 16:10 (2400 × 1500) and shown whole (case-bleed--natural),
        so the peach margin above and below the screens is kept. -->
-  <figure class="case-bleed case-bleed--natural">
+  <figure class="case-bleed case-bleed--natural magmark-hero">
     <img src="assets/magmark/01-hero.webp"
          srcset="assets/magmark/01-hero-1200.webp 1200w, assets/magmark/01-hero.webp 2400w"
          sizes="(min-width: 1440px) 1440px, 100vw"
