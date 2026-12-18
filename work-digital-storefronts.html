@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Storefronts | Magnus Nytrøen (MAGZ)</title>
-  <meta name="description" content="Designing digital storefronts for stronger first impressions, exploring how businesses can express identity, credibility and personality within the 1881 ecosystem. Experience design by Magnus Nytrøen (MAGZ)." />
+  <meta name="description" content="How businesses on 1881.no go from a sold package to a profile people trust, and the design work at every step in between. Case study by Magnus Nytrøen (MAGZ)." />
   <link rel="canonical" href="https://www.designmagz.dev/work-digital-storefronts" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -14,14 +14,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="MAGZ | Magnus Nytrøen" />
   <meta property="og:title" content="Digital Storefronts | Magnus Nytrøen (MAGZ)" />
-  <meta property="og:description" content="Designing digital storefronts for stronger first impressions, exploring how businesses can express identity, credibility and personality within the 1881 ecosystem. Experience design by Magnus Nytrøen (MAGZ)." />
+  <meta property="og:description" content="How businesses on 1881.no go from a sold package to a profile people trust, and the design work at every step in between. Case study by Magnus Nytrøen (MAGZ)." />
   <meta property="og:url" content="https://www.designmagz.dev/work-digital-storefronts" />
   <meta property="og:image" content="https://www.designmagz.dev/assets/digital-storefronts-cover.jpg" />
   <meta property="og:locale" content="en" />
   <meta property="article:author" content="Magnus Nytrøen" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Digital Storefronts | Magnus Nytrøen (MAGZ)" />
-  <meta name="twitter:description" content="Designing digital storefronts for stronger first impressions, exploring how businesses can express identity, credibility and personality within the 1881 ecosystem. Experience design by Magnus Nytrøen (MAGZ)." />
+  <meta name="twitter:description" content="How businesses on 1881.no go from a sold package to a profile people trust, and the design work at every step in between. Case study by Magnus Nytrøen (MAGZ)." />
   <meta name="twitter:image" content="https://www.designmagz.dev/assets/digital-storefronts-cover.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,8 +51,17 @@
   </script>
 
   <link rel="stylesheet" href="styles.css" />
+  <!-- TEMPORARY: image placeholders. Remove this block when no .case-placeholder is left. -->
+  <style>
+    .case-placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 16px; text-align: center; overflow-wrap: anywhere;
+      background: rgba(39, 111, 39, 0.08); outline: 2px dashed rgba(39, 111, 39, 0.55); outline-offset: -10px;
+    }
+    .case-placeholder .case-label { color: #276F27; font-weight: 700; }
+  </style>
 </head>
-<body class="bg-cream text-forest-deep antialiased">
+<body class="case-page text-forest-deep antialiased">
 
   <!-- ============ NAV ============ -->
   <header class="sticky top-0 z-40 bg-forest-deep/85 backdrop-blur-md text-cream grain">
@@ -88,322 +97,416 @@
     </nav>
   </div>
 
-  <!-- ============ PROJECT HERO ============ -->
-  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
+  <!-- Case study template (Figma "Case study — mal"). Components and text styles
+       live in styles.css under CASE STUDY TEMPLATE; starter markup in
+       templates/case-study.html. -->
+
+  <!-- ============ CASE / INTRO ============ -->
+  <section class="case-intro grain">
     <div class="stars"></div>
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-10 pb-10 md:pt-12 md:pb-12 relative z-10">
-      <a href="work" class="quiet-link eyebrow text-cream/60 inline-flex items-center gap-2 reveal">
+    <div class="case-wrap case-intro__inner">
+      <a href="work" class="case-intro__back case-meta quiet-link reveal">
         <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> All work
       </a>
-      <p class="eyebrow text-acid mt-5 reveal" style="transition-delay: 80ms;">Selected work &middot; Experience design</p>
-      <h1 class="font-display text-4xl md:text-6xl leading-[1.1] mt-4 max-w-3xl reveal" style="transition-delay: 160ms;">
-        Designing digital storefronts<br/>for stronger first impressions.
-      </h1>
-      <p class="mt-6 max-w-xl text-cream/80 md:text-lg leading-[1.8] reveal" style="transition-delay: 260ms;">
-        Exploring how businesses can express identity, credibility and personality
-        within the 1881 ecosystem.
+      <p class="case-label case-intro__label reveal" style="transition-delay: 80ms;">Selected work &middot; Experience design</p>
+      <h1 class="case-h1 reveal" style="transition-delay: 160ms;">Designing digital storefronts for stronger first impressions.</h1>
+      <p class="case-lead reveal" style="transition-delay: 220ms;">
+        How businesses on 1881.no go from a sold package to a profile people trust, and the design work at every step in between.
       </p>
-
-      <!-- Project facts close the hero, so the essentials are known before the work. -->
-      <dl class="mt-8 md:mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl reveal" style="transition-delay: 380ms;">
+      <dl class="case-intro__meta md:!grid-cols-[repeat(4,minmax(0,250px))] reveal" style="transition-delay: 300ms;">
         <div>
-          <dt class="eyebrow text-cream/60">Context</dt>
-          <dd class="mt-2 text-cream/90">In-house Project</dd>
+          <dt class="case-label">Context</dt>
+          <dd class="case-meta">1881 &middot; <span lang="nb">Digitale Medier</span>, in-house, 2014&ndash;2026</dd>
         </div>
         <div>
-          <dt class="eyebrow text-cream/60">Discipline</dt>
-          <dd class="mt-2 text-cream/90">Experience design</dd>
+          <dt class="case-label">Role</dt>
+          <dd class="case-meta">Designer and production owner</dd>
         </div>
         <div>
-          <dt class="eyebrow text-cream/60">Focus</dt>
-          <dd class="mt-2 text-cream/90">Digital identity &amp; business presence</dd>
+          <dt class="case-label">Scope</dt>
+          <dd class="case-meta">All 1881 package products, with a focus on the visual layer</dd>
         </div>
         <div>
-          <dt class="eyebrow text-cream/60">Status</dt>
-          <dd class="mt-2 text-cream/90">Ongoing</dd>
+          <dt class="case-label">Status</dt>
+          <dd class="case-meta">Launched 2026 &middot; Handed over December 2026</dd>
         </div>
       </dl>
+      <p class="case-caption !text-cream/75 max-w-[760px] reveal" style="transition-delay: 360ms;">
+        Status: Launched 2026, handed over to the frontend team in December 2026. The live pages may have changed since then. The images show the version I delivered.
+      </p>
+    </div>
+  </section>
+
+  <!-- TODO bilde: cover.webp -->
+  <figure class="case-bleed">
+    <div class="case-placeholder" style="aspect-ratio: 16 / 9;"><p class="case-label">cover.webp</p><p class="case-caption">Laptop and phone with a company profile<br/>2880 × 1620 px (16:9) &middot; optional</p></div>
+  </figure>
+
+  <!-- ============ CASE / AT A GLANCE ============ -->
+  <section class="case-wrap case-glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="case-label reveal">At a glance</h2>
+    <div class="case-glance__cols">
+      <div class="case-glance__col reveal">
+        <h3 class="case-h3">The challenge.</h3>
+        <p class="case-body">1881 sells profile packages whose contents kept changing, to businesses whose material ranges from professional to self-made.</p>
+      </div>
+      <div class="case-glance__col reveal" style="transition-delay: 80ms;">
+        <h3 class="case-h3">What I did.</h3>
+        <p class="case-body">I redesigned the sales page, designed the package overview sales worked from, and turned every order I received into a live profile: checked, produced, published and invoiced.</p>
+      </div>
+      <div class="case-glance__col reveal" style="transition-delay: 160ms;">
+        <h3 class="case-h3">The result.</h3>
+        <ul class="case-body case-list">
+          <li>Thousands of orders registered and turned into live profiles since 2014, across all package products</li>
+          <li>Thousands of package upgrades as older packages were retired</li>
+          <li>Hundreds of new <span lang="nb">Digital fasade</span> storefronts in 2025&ndash;2026 alone</li>
+        </ul>
+        <p class="case-body mt-4">All of them orders I handled myself.</p>
+      </div>
     </div>
   </section>
 
   <!-- ============ 01 OVERVIEW ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pt-12 pb-24 md:pt-14 md:pb-32">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">01 &middot; Overview</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">First impressions<br/>happen on a screen.</h2>
-        </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>
-            For many businesses, the first interaction with a potential customer happens
-            online. Before a phone call is made, a message is sent or a purchase is
-            considered, people evaluate trust through what they see on a screen. Images,
-            descriptions, contact details and visual presentation all contribute to that
-            first impression.
-          </p>
-          <p>
-            This ongoing project explores how design, accessibility and content quality
-            can help businesses present themselves more clearly and effectively in
-            digital environments.
-          </p>
-        </div>
+  <section aria-labelledby="ch-01">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">01 &middot; Overview</p>
+        <h2 id="ch-01" class="case-h2 reveal" style="transition-delay: 60ms;">First impressions happen on a screen.</h2>
       </div>
-
-      <!-- Before / after -->
-      <div class="grid md:grid-cols-2 gap-6 md:gap-8 mt-16 md:mt-24 items-start">
-        <figure class="reveal">
-          <img src="assets/storefronts/jobb-og-fritid-before.webp" alt="A laptop showing the Jobb og Fritid business profile before the storefront treatment: a plain white card with the company name, links and opening hours on the default pale blue background" width="2000" height="1500" loading="lazy" decoding="async" class="w-full rounded-2xl" />
-          <figcaption class="eyebrow text-forest-deep/65 mt-3">Before: the standard profile</figcaption>
-        </figure>
-        <figure class="reveal" style="transition-delay: 120ms;">
-          <img src="assets/storefronts/jobb-og-fritid-after.webp" alt="The same profile as a digital storefront: a full-bleed mountain photograph as the backdrop, the company logo, a description and the brand&rsquo;s orange carried through the page" width="2000" height="1500" loading="lazy" decoding="async" class="w-full rounded-2xl" />
-          <figcaption class="eyebrow text-forest-deep/65 mt-3">After: the same business, with a face</figcaption>
-        </figure>
+      <div class="case-flow case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        <p>For many businesses, the first meeting with a customer happens online. Before anyone calls or sends a message, they judge trust from what they see: images, a description, contact details, how the business is presented.</p>
+        <p>On 1881.no, that presentation is something businesses buy as a package. This case follows the whole chain: the page where they buy it, the material that goes into it, and the profile people end up seeing.</p>
       </div>
-
+    </div>
+    <div class="case-bleed-row case-bleed-row--fit gap-8 md:gap-0">
+      <figure class="reveal" style="--ar: 1.3333;">
+        <img src="assets/storefronts/jobb-og-fritid-before.webp" alt="A laptop showing the Jobb og Fritid business profile before the storefront treatment: a plain white card with the company name, links and opening hours on the default pale blue background" width="2000" height="1500" decoding="async" />
+        <figcaption class="case-caption">Before: the standard profile</figcaption>
+      </figure>
+      <figure class="reveal" style="--ar: 1.3333; transition-delay: 80ms;">
+        <img src="assets/storefronts/jobb-og-fritid-after.webp" alt="The same profile as a digital storefront: a full-bleed mountain photograph as the backdrop, the company logo, a description and the brand&rsquo;s orange carried through the page" width="2000" height="1500" loading="lazy" decoding="async" />
+        <figcaption class="case-caption">After: the same business, with a face</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ============ 02 THE CHALLENGE ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
-      <div class="pt-16 md:pt-20 border-t border-forest-deep/15">
-        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-          <div class="md:col-span-5 reveal">
-            <p class="eyebrow text-forest">02 &middot; The challenge</p>
-            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Businesses come in<br/>all shapes and sizes.</h2>
-          </div>
-          <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-            <p>
-              Some have professionally produced branding and photography, while others
-              rely on self-created materials. As a result, the quality of digital
-              business profiles can vary significantly.
-            </p>
-            <p>
-              Questions I found myself asking were:
-            </p>
-            <ul class="space-y-3">
-              <li class="flex gap-4 items-baseline"><span class="eyebrow text-forest shrink-0">01</span><span>How can businesses stand out while remaining within a shared platform?</span></li>
-              <li class="flex gap-4 items-baseline"><span class="eyebrow text-forest shrink-0">02</span><span>What makes a digital business profile feel trustworthy?</span></li>
-              <li class="flex gap-4 items-baseline"><span class="eyebrow text-forest shrink-0">03</span><span>How can visual identity improve recognition and engagement?</span></li>
-              <li class="flex gap-4 items-baseline"><span class="eyebrow text-forest shrink-0">04</span><span>How can accessibility and consistency support a better experience?</span></li>
-            </ul>
-            <p>
-              The challenge was not simply visual consistency, but
-              <strong class="text-forest-deep">creating better experiences for both
-              businesses and visitors.</strong>
-            </p>
-          </div>
+  <section aria-labelledby="ch-02">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">02 &middot; The challenge</p>
+        <h2 id="ch-02" class="case-h2 reveal" style="transition-delay: 60ms;">A moving catalogue, and businesses of every shape.</h2>
+      </div>
+      <div class="case-flow case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        <p>Two things made this hard.</p>
+        <p>First, the packages kept changing. The top rank was repackaged around four base products. An older package was automatically replaced by the standard package plus extra items, and more legacy packages were next in line. Every change had to reach the sales page, the sales team and thousands of live profiles.</p>
+        <p>Second, the material varies widely. Some businesses have professional branding and photography. Others send whatever they have.</p>
+      </div>
+    </div>
+    <div class="case-wrap">
+      <p class="case-body reveal">The questions I kept coming back to:</p>
+      <ol class="case-points case-points--4 case-body !mt-6">
+        <li class="reveal">
+          <p class="case-label case-accent" aria-hidden="true">1</p>
+          <p>How can businesses stand out within one shared platform?</p>
+        </li>
+        <li class="reveal" style="transition-delay: 80ms;">
+          <p class="case-label case-accent" aria-hidden="true">2</p>
+          <p>What makes a business profile feel trustworthy?</p>
+        </li>
+        <li class="reveal" style="transition-delay: 160ms;">
+          <p class="case-label case-accent" aria-hidden="true">3</p>
+          <p>How do sales, product and production stay in step when the packages change?</p>
+        </li>
+        <li class="reveal" style="transition-delay: 240ms;">
+          <p class="case-label case-accent" aria-hidden="true">4</p>
+          <p>How can accessibility and consistency improve the experience for everyone?</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 03 FROM ORDER TO STOREFRONT ============ -->
+  <section aria-labelledby="ch-03">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">03 &middot; From order to storefront</p>
+        <h2 id="ch-03" class="case-h2 reveal" style="transition-delay: 60ms;">I own both ends of the order.</h2>
+      </div>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        A storefront on 1881.no starts as an inquiry on dm.1881.no. I work at both ends of it: the page that brings the lead in, and the work that turns a closed order into a live profile.
+      </p>
+    </div>
+    <!-- TODO bilde: order-flow.webp -->
+    <div class="case-wrap mb-16 md:mb-20">
+      <figure class="case-figure">
+        <div class="case-placeholder" style="aspect-ratio: 16 / 7;"><p class="case-label">order-flow.webp</p><p class="case-caption">The order flow as a diagram, or order-flow.svg<br/>2400 px wide, any height</p></div>
+        <figcaption class="case-caption">From order to storefront. My steps in green, customer and sales in grey.</figcaption>
+      </figure>
+    </div>
+    <div class="case-wrap">
+      <div class="case-points !mt-0">
+        <div class="reveal">
+          <h3 class="case-h3">Quality before publishing.</h3>
+          <p class="case-body">Every sold order passes through me. I check whether the sale holds up and decide which material goes into the package. If the customer&rsquo;s material doesn&rsquo;t meet the spec, the order goes back to sales instead of going live with a weak first impression.</p>
+          <!-- TODO bilde: quality-check.webp -->
+          <figure class="case-figure !mt-8 max-w-[420px]">
+            <div class="case-placeholder" style="aspect-ratio: 4 / 3;"><p class="case-label">quality-check.webp</p><p class="case-caption">Image format, resolution and logo quality<br/>1200 × 900 px (4:3) &middot; optional</p></div>
+            <figcaption class="case-caption">Illustration: what the quality check looked at.</figcaption>
+          </figure>
         </div>
+        <div class="reveal" style="transition-delay: 80ms;">
+          <h3 class="case-h3">Closing the loop.</h3>
+          <p class="case-body">Once the profile is live, I invoice the order. Because I own the whole chain, a problem I find at publishing can be fixed upstream, in the package or on the sales page, not just patched on one profile.</p>
+        </div>
+      </div>
+      <div class="mt-16 reveal">
+        <p class="case-quote max-w-[900px]">Thousands of orders since 2014 &middot; thousands of package upgrades &middot; hundreds of new <span lang="nb">Digital fasade</span> storefronts in 2025&ndash;2026 alone</p>
+        <p class="case-caption mt-4 pl-[27px] md:pl-[35px]">All orders I handled myself.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 03 THE STOREFRONT TOOLKIT ============ -->
-  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16 reveal">
-        <div class="md:col-span-5">
-          <p class="eyebrow text-acid">03 &middot; The storefront toolkit</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Building blocks<br/>for digital identity.</h2>
-        </div>
-        <p class="md:col-span-7 max-w-xl text-cream/75 leading-[1.8] self-end">
-          Rather than designing unique experiences for individual businesses, the goal
-          was to explore a scalable set of components that could help thousands of
-          businesses express their identity.
-        </p>
+  <!-- ============ 04 REDESIGNING DM.1881.NO ============ -->
+  <section aria-labelledby="ch-04">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">04 &middot; Redesigning dm.1881.no</p>
+        <h2 id="ch-04" class="case-h2 reveal" style="transition-delay: 60ms;">A sales page that could keep up.</h2>
       </div>
-
-      <div class="grid sm:grid-cols-2 gap-6 md:gap-8 mt-12 md:mt-16">
-        <figure class="reveal">
-          <img src="assets/storefronts/toolkit-firmabilde.webp" alt="Component card for Firmabilde: a 16:9 company image shown at the top of the profile on desktop and mobile, minimum width 2000 pixels" width="1600" height="1494" loading="lazy" decoding="async" class="w-full rounded-2xl" />
+      <div class="case-flow case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        <p>dm.1881.no is where businesses compare packages and ask to be contacted. The earlier version was built in Mono CMS. It limited the layout and made every change slow, which hurt when the packages kept moving.</p>
+        <p>Product and I agreed that I would rebuild it outside the CMS, AI-assisted. I set the design direction, the colours and the material on the page. I built it myself in VS Code, with an AI assistant helping on the code.</p>
+        <p>Before it went live, I checked contrast, universal design, the icons and that the contact form worked. Sales and product reviewed it in several rounds, and their feedback shaped the final version. Leads from the page go to sales, the product developer and the product director. Development set up DNS and FTP access.</p>
+        <p>The redesign went live in 2026.</p>
+      </div>
+    </div>
+    <!-- TODO bilde: dm-forside-desktop.webp -->
+    <figure class="case-bleed">
+      <div class="case-placeholder" style="aspect-ratio: 16 / 9;"><p class="case-label">dm-forside-desktop.webp</p><p class="case-caption">Front page with the three ad packages<br/>2880 × 1620 px (16:9)</p></div>
+      <figcaption class="case-caption">dm.1881.no after the redesign.</figcaption>
+    </figure>
+    <div class="case-wrap mt-16 md:mt-20">
+      <figure class="case-figure">
+        <div class="grid sm:grid-cols-3 gap-6">
+          <!-- TODO bilde: dm-forside-mobil-1.webp -->
+          <div class="w-full max-w-[280px] mx-auto sm:max-w-none"><div class="case-placeholder" style="aspect-ratio: 390 / 844;"><p class="case-label">dm-forside-mobil-1.webp</p><p class="case-caption">Hero<br/>1170 × 2532 px</p></div></div>
+          <!-- TODO bilde: dm-forside-mobil-2.webp -->
+          <div class="w-full max-w-[280px] mx-auto sm:max-w-none"><div class="case-placeholder" style="aspect-ratio: 390 / 844;"><p class="case-label">dm-forside-mobil-2.webp</p><p class="case-caption">Packages<br/>1170 × 2532 px</p></div></div>
+          <!-- TODO bilde: dm-forside-mobil-3.webp -->
+          <div class="w-full max-w-[280px] mx-auto sm:max-w-none"><div class="case-placeholder" style="aspect-ratio: 390 / 844;"><p class="case-label">dm-forside-mobil-3.webp</p><p class="case-caption">Contact form<br/>1170 × 2532 px</p></div></div>
+        </div>
+        <figcaption class="case-caption">The same page on a phone.</figcaption>
+      </figure>
+      <div class="grid md:grid-cols-2 gap-8 md:gap-6 my-16 md:my-20">
+        <!-- TODO bilde: dm-bedriftsprofil-mono.webp -->
+        <figure class="case-figure">
+          <div class="case-placeholder" style="aspect-ratio: 4 / 3;"><p class="case-label">dm-bedriftsprofil-mono.webp</p><p class="case-caption">Old version, user numbers and prices blurred<br/>2880 px wide, same height on both</p></div>
+          <figcaption class="case-caption">Before: built in Mono</figcaption>
         </figure>
-        <figure class="reveal" style="transition-delay: 80ms;">
-          <img src="assets/storefronts/toolkit-bakgrunnsbilde.webp" alt="Component card for Bakgrunnsbilde: a 16:9 full-width image behind the content on desktop, minimum width 1920 pixels" width="1600" height="1494" loading="lazy" decoding="async" class="w-full rounded-2xl" />
+        <!-- TODO bilde: dm-bedriftsprofil-ny.webp -->
+        <figure class="case-figure">
+          <div class="case-placeholder" style="aspect-ratio: 4 / 3;"><p class="case-label">dm-bedriftsprofil-ny.webp</p><p class="case-caption">The redesigned company profile page<br/>2880 px wide, same height on both</p></div>
+          <figcaption class="case-caption">After: benefit first, price last</figcaption>
         </figure>
-        <figure class="reveal" style="transition-delay: 160ms;">
-          <img src="assets/storefronts/toolkit-bildegalleri.webp" alt="Component card for Bildegalleri: up to ten 16:9 product images shown on desktop and mobile, minimum width 2000 pixels" width="1600" height="1494" loading="lazy" decoding="async" class="w-full rounded-2xl" />
-        </figure>
-        <figure class="reveal" style="transition-delay: 240ms;">
-          <img src="assets/storefronts/toolkit-sokeresultat.webp" alt="Component card for Bilde i s&oslash;keresultat: a 3:4 image beside the listing in search results, portrait or landscape, minimum width 300 pixels" width="1600" height="1494" loading="lazy" decoding="async" class="w-full rounded-2xl" />
-        </figure>
+      </div>
+    </div>
+    <div class="case-wrap">
+      <!-- Same two columns as the chapter header, so the text keeps one line down the page. -->
+      <div class="case-split border-t border-forest-deep/25 pt-8 md:pt-10">
+        <h3 class="case-h3 reveal">What changed after review.</h3>
+        <p class="case-body reveal" style="transition-delay: 80ms;">Product and sales asked for the same shift: less about 1881, more about what the customer gets. The main button on the package page went from &ldquo;Contact us now&rdquo; to &ldquo;Get contacted&rdquo; (<span lang="nb">Bli kontaktet</span>). It describes what the customer gets instead of what they have to do, it feels less binding, and it matches what the form actually does: the customer waits for a call. On the company profile page, each add-on now opens with what it does for the business, the texts are shorter and the price comes last. I also added an intro on why more information helps, and a closing &ldquo;Get started&rdquo; block that says the add-ons can be bought online.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 04 FROM SEARCH TO PROFILE ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">04 &middot; From search to profile</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">A storefront starts<br/>before a click.</h2>
-        </div>
-        <div class="md:col-span-7 max-w-xl space-y-6 text-forest-deep/80 reveal" style="transition-delay: 120ms;">
-          <p>
-            Long before anyone opens a profile, they are scanning a list of results and
-            deciding which name to trust. That list is the first storefront a business
-            ever has.
-          </p>
-          <p>
-            Extending the identity components into the search result means a business is
-            recognisable at the moment of choice. The logo, the imagery and the
-            tone are already there, rather than waiting one click away.
-          </p>
-        </div>
+  <!-- ============ 05 THE PACKAGE OVERVIEW ============ -->
+  <section aria-labelledby="ch-05">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">05 &middot; The package overview</p>
+        <h2 id="ch-05" class="case-h2 reveal" style="transition-delay: 60ms;">Showing sales what the customer gets.</h2>
       </div>
-
-      <figure class="mt-14 md:mt-20 reveal">
-        <img src="assets/storefronts/search-results.webp" alt="A laptop showing an 1881 search result page for Agder Sparebank: each branch listed with its logo, a staff photograph, a description and quick actions for phone and map" width="2000" height="1500" loading="lazy" decoding="async" class="w-full rounded-2xl" />
-        <figcaption class="eyebrow text-forest-deep/65 mt-4">Identity carried into the result list</figcaption>
+      <div class="case-flow case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        <p>A package list says &ldquo;logo, description, 50 keywords&rdquo;. A customer wants to know what their profile will look like. I designed a visual overview of every package, from the standard package up to the top rank, with the profile on the left and its contents on the right.</p>
+        <p>Sales used it from the intranet when talking to customers. When product changed a package, I updated the overview, so sales and customers always saw the same thing.</p>
+      </div>
+    </div>
+    <!-- TODO bilde: pakkeoversikt-utsnitt.webp -->
+    <figure class="case-bleed">
+      <div class="case-placeholder" style="aspect-ratio: 16 / 9;"><p class="case-label">pakkeoversikt-utsnitt.webp</p><p class="case-caption">Crop of two package levels, text readable<br/>2880 × 1620 px (16:9)</p></div>
+    </figure>
+    <div class="case-wrap mt-16 md:mt-20">
+      <!-- TODO bilde: pakkeoversikt.webp -->
+      <figure class="case-figure max-w-[760px]">
+        <div class="case-placeholder" style="aspect-ratio: 4 / 3;"><p class="case-label">pakkeoversikt.webp</p><p class="case-caption">The full overview, click to enlarge<br/>2400 px wide, any height</p></div>
+        <figcaption class="case-caption">The package overview sales worked from. Example data and a fictional logo.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ 05 ONE FRAMEWORK, MANY IDENTITIES ============ -->
-  <section class="bg-forest-deep text-cream relative overflow-hidden grain">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16 reveal">
-        <div class="md:col-span-5">
-          <p class="eyebrow text-acid">05 &middot; One framework, many identities</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">One framework.<br/>Many identities.</h2>
-        </div>
-        <p class="md:col-span-7 max-w-xl text-cream/75 leading-[1.8] self-end">
-          The challenge was not to create unique layouts for each business, but a
-          flexible system capable of supporting a wide variety of industries and
-          visual expressions.
-        </p>
+  <!-- ============ 06 THE STOREFRONT TOOLKIT ============ -->
+  <section aria-labelledby="ch-06">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">06 &middot; The storefront toolkit</p>
+        <h2 id="ch-06" class="case-h2 reveal" style="transition-delay: 60ms;">Building blocks for digital identity.</h2>
       </div>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        Rather than designing each profile from scratch, the visual packages are built from a small set of components. Each has a spec, so production stays consistent across thousands of businesses.
+      </p>
+    </div>
+    <div class="case-wrap">
+      <div class="grid sm:grid-cols-2 gap-6">
+        <figure class="case-figure reveal">
+          <img src="assets/storefronts/toolkit-firmabilde.webp" alt="Company image: 16:9, top of the profile, at least 2,000 px wide." width="1602" height="1494" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="case-figure reveal" style="transition-delay: 80ms;">
+          <img src="assets/storefronts/toolkit-bakgrunnsbilde.webp" alt="Background image: 16:9, full width behind the content, at least 1,920 px wide." width="1600" height="1494" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="case-figure reveal">
+          <img src="assets/storefronts/toolkit-bildegalleri.webp" alt="Image gallery: up to ten 16:9 product images, at least 2,000 px wide." width="1600" height="1494" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="case-figure reveal" style="transition-delay: 80ms;">
+          <img src="assets/storefronts/toolkit-sokeresultat.webp" alt="Search result image: 3:4, shown in the result list, at least 300 px wide." width="1600" height="1494" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+      <div class="case-flow case-body my-16 md:my-20 reveal">
+        <p>The search result image matters most. Long before anyone opens a profile, they scan a list and decide which name to trust. Carrying the identity into that list means the business is recognisable at the moment of choice.</p>
+      </div>
+    </div>
+    <figure class="case-bleed reveal">
+      <img src="assets/storefronts/search-results.webp" alt="A laptop showing an 1881 search result page for Agder Sparebank: each branch listed with its logo, a staff photograph, a description and quick actions for phone and map" width="2000" height="1500" loading="lazy" decoding="async" />
+      <figcaption class="case-caption">Identity carried into the result list</figcaption>
+    </figure>
+  </section>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mt-12 md:mt-16">
-        <figure class="reveal">
-          <img src="assets/storefronts/identity-kafe.webp" alt="A phone showing a caf&eacute; and catering storefront: a gallery of food photography above the profile, with the business&rsquo;s deep green carried across the page" width="1816" height="2940" loading="lazy" decoding="async" class="w-full" />
-          <figcaption class="eyebrow text-cream/60 mt-4 text-center">Caf&eacute; &amp; catering</figcaption>
+  <!-- ============ 07 ONE FRAMEWORK, MANY SCREENS ============ -->
+  <section aria-labelledby="ch-07">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">07 &middot; One framework, many screens</p>
+        <h2 id="ch-07" class="case-h2 reveal" style="transition-delay: 60ms;">Many identities, one structure.</h2>
+      </div>
+      <p class="case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        The same components support a caf&eacute;, an architect, an outdoor shop and a builder. They also hold together on a phone and a wide desktop screen: images crop, contact actions stay within reach, and the identity survives the change of shape.
+      </p>
+    </div>
+    <div class="case-wrap">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-6">
+        <figure class="case-figure w-full max-w-[280px] mx-auto sm:max-w-none reveal">
+          <img src="assets/storefronts/identity-kafe.webp" alt="A phone showing a caf&eacute; and catering storefront: a gallery of food photography above the profile, with the business&rsquo;s deep green carried across the page" width="1816" height="2940" loading="lazy" decoding="async" />
+          <figcaption class="case-caption text-center">Caf&eacute; &amp; catering</figcaption>
         </figure>
-        <figure class="reveal" style="transition-delay: 80ms;">
-          <img src="assets/storefronts/identity-arkitekt.webp" alt="A phone showing an architecture practice storefront: a grid of staff portraits above a restrained black-and-white wordmark" width="1816" height="2940" loading="lazy" decoding="async" class="w-full" />
-          <figcaption class="eyebrow text-cream/60 mt-4 text-center">Architecture</figcaption>
+        <figure class="case-figure w-full max-w-[280px] mx-auto sm:max-w-none reveal" style="transition-delay: 80ms;">
+          <img src="assets/storefronts/identity-arkitekt.webp" alt="A phone showing an architecture practice storefront: a grid of staff portraits above a restrained black-and-white wordmark" width="1816" height="2940" loading="lazy" decoding="async" />
+          <figcaption class="case-caption text-center">Architecture</figcaption>
         </figure>
-        <figure class="reveal" style="transition-delay: 160ms;">
-          <img src="assets/storefronts/identity-friluft.webp" alt="A phone showing an outdoor retailer storefront: a hiker photographed against a sunlit mountain, with the brand&rsquo;s orange framing the profile" width="1816" height="2940" loading="lazy" decoding="async" class="w-full" />
-          <figcaption class="eyebrow text-cream/60 mt-4 text-center">Outdoor retail</figcaption>
+        <figure class="case-figure w-full max-w-[280px] mx-auto sm:max-w-none reveal" style="transition-delay: 160ms;">
+          <img src="assets/storefronts/identity-friluft.webp" alt="A phone showing an outdoor retailer storefront: a hiker photographed against a sunlit mountain, with the brand&rsquo;s orange framing the profile" width="1816" height="2940" loading="lazy" decoding="async" />
+          <figcaption class="case-caption text-center">Outdoor retail</figcaption>
         </figure>
-        <figure class="reveal" style="transition-delay: 240ms;">
-          <img src="assets/storefronts/identity-bygg.webp" alt="A phone showing a construction firm storefront: a timber frame lit up against snow at dusk, above the company logo and contact actions" width="1816" height="2940" loading="lazy" decoding="async" class="w-full" />
-          <figcaption class="eyebrow text-cream/60 mt-4 text-center">Construction</figcaption>
+        <figure class="case-figure w-full max-w-[280px] mx-auto sm:max-w-none reveal" style="transition-delay: 240ms;">
+          <img src="assets/storefronts/identity-bygg.webp" alt="A phone showing a construction firm storefront: a timber frame lit up against snow at dusk, above the company logo and contact actions" width="1816" height="2940" loading="lazy" decoding="async" />
+          <figcaption class="case-caption text-center">Construction</figcaption>
         </figure>
+      </div>
+      <p class="case-caption border-t border-forest-deep/25 mt-8 pt-4 mb-16 md:mb-20 reveal">Customer profiles I designed and published on 1881.no.</p>
+    </div>
+    <figure class="case-bleed case-bleed--natural reveal">
+      <img src="assets/storefronts/responsive-haugenstua.webp" alt="A laptop and a phone side by side, both showing the Haugenstua Kaf&eacute; og Catering storefront: the same food gallery, logo and deep green identity, re-laid out for each screen" width="2000" height="1200" loading="lazy" decoding="async" />
+      <figcaption class="case-caption">One storefront, two screens</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ 08 DESIGN PRINCIPLES ============ -->
+  <section aria-labelledby="ch-08">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">08 &middot; Design principles</p>
+        <h2 id="ch-08" class="case-h2 reveal" style="transition-delay: 60ms;">Five things the work holds to.</h2>
+      </div>
+    </div>
+    <div class="case-wrap">
+      <ol class="case-points case-points--3 !mt-0">
+        <li class="reveal">
+          <p class="case-label case-accent" aria-hidden="true">1</p>
+          <h3 class="case-h3">Clarity.</h3>
+          <p class="case-body">Users should quickly understand who the business is and what it offers.</p>
+        </li>
+        <li class="reveal" style="transition-delay: 80ms;">
+          <p class="case-label case-accent" aria-hidden="true">2</p>
+          <h3 class="case-h3">Trust.</h3>
+          <p class="case-body">Good design builds confidence before anyone makes contact.</p>
+        </li>
+        <li class="reveal" style="transition-delay: 160ms;">
+          <p class="case-label case-accent" aria-hidden="true">3</p>
+          <h3 class="case-h3">Accessibility.</h3>
+          <p class="case-body">Information should be easy to take in, whatever the device or need.</p>
+        </li>
+        <li class="reveal">
+          <p class="case-label case-accent" aria-hidden="true">4</p>
+          <h3 class="case-h3">Simplicity.</h3>
+          <p class="case-body">Less complexity, better understanding.</p>
+        </li>
+        <li class="reveal" style="transition-delay: 80ms;">
+          <p class="case-label case-accent" aria-hidden="true">5</p>
+          <h3 class="case-h3">Consistency.</h3>
+          <p class="case-body">A familiar structure helps people find their way faster.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 09 HANDOVER ============ -->
+  <section aria-labelledby="ch-09">
+    <div class="case-wrap case-chapter">
+      <div class="case-chapter__title">
+        <p class="case-label case-chapter__kicker reveal">09 &middot; Handover</p>
+        <h2 id="ch-09" class="case-h2 reveal" style="transition-delay: 60ms;">Built to be passed on.</h2>
+      </div>
+      <div class="case-flow case-body case-chapter__body reveal" style="transition-delay: 120ms;">
+        <p>In December 2026, I handed dm.1881.no over to the frontend team, with the source code, documentation and a walkthrough for the developers. Access to the services behind the page was transferred too, so the team can run and develop it on its own.</p>
+        <p>The documentation covers how the page is built (static HTML with Tailwind), how it is published, how the contact form sends leads to sales and product, how tracking and cookie consent are set up, and how to make the most common changes, like prices, colours and references.</p>
+        <p>The design will keep changing as the team and the packages move on. That is how it should be. This case shows the version I delivered, and the documentation is what lets it keep improving.</p>
+      </div>
+    </div>
+    <div class="h-10 md:h-16" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ 10 REFLECTION (the quote is the case's one dark Statement) ============ -->
+  <section aria-labelledby="ch-10">
+    <div class="case-statement grain">
+      <div class="stars"></div>
+      <div class="case-wrap case-statement__inner">
+        <h2 id="ch-10" class="case-label case-statement__label reveal">10 &middot; Reflection</h2>
+        <blockquote>
+          <p class="case-h2 reveal" style="transition-delay: 80ms;">&ldquo;People rarely notice good structure when it is there, but they quickly notice when it is missing.&rdquo;</p>
+        </blockquote>
+      </div>
+    </div>
+    <div class="case-wrap py-20 md:py-[120px]">
+      <div class="case-split">
+        <p class="case-lead reveal">The work turned static info pages into recognisable storefronts, and held thousands of them together while the packages behind them kept changing.</p>
+        <div class="case-flow case-body reveal" style="transition-delay: 80ms;">
+          <p>Owning the whole chain taught me the most. When the same person designs the sales page, checks the order and publishes the profile, a weak spot in one step shows up in the next. That made it possible to fix problems where they started.</p>
+          <p>Directory services are moving toward more self-service. Much of what I checked by hand, like image quality and whether the material fit the package, would then have to live in the product itself: clear specs at upload, and checks before anything goes live.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 06 RESPONSIVE EXPERIENCE ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-        <div class="md:col-span-5 reveal">
-          <p class="eyebrow text-forest">06 &middot; Responsive experience</p>
-          <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Designed for<br/>every screen.</h2>
-        </div>
-        <p class="md:col-span-7 max-w-xl text-forest-deep/80 leading-[1.8] self-end reveal" style="transition-delay: 120ms;">
-          The same components have to hold together on a phone held at arm&rsquo;s length
-          and on a wide desktop screen. Imagery crops, contact actions stay within reach,
-          and the identity survives the change of shape.
-        </p>
-      </div>
-
-      <figure class="mt-12 md:mt-16 reveal">
-        <img src="assets/storefronts/responsive-haugenstua.webp" alt="A laptop and a phone side by side, both showing the Haugenstua Kaf&eacute; og Catering storefront: the same food gallery, logo and deep green identity, re-laid out for each screen" width="2000" height="1200" loading="lazy" decoding="async" class="w-full rounded-2xl" />
-        <figcaption class="eyebrow text-forest-deep/65 mt-4">One storefront, two screens</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ 07 DESIGN PRINCIPLES ============ -->
-  <section class="bg-cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
-      <div class="pt-16 md:pt-20 border-t border-forest-deep/15">
-        <div class="grid md:grid-cols-12 gap-10 md:gap-16">
-          <div class="md:col-span-5 reveal">
-            <p class="eyebrow text-forest">07 &middot; Design principles</p>
-            <h2 class="font-display text-3xl md:text-4xl mt-4 leading-tight">Five things the work<br/>continues to hold to.</h2>
-          </div>
-          <div class="md:col-span-6 md:col-start-7">
-            <ul class="divide-y divide-forest-deep/15">
-              <li class="py-6 flex items-baseline gap-8 reveal">
-                <span class="eyebrow text-forest-deep/65 w-8 shrink-0">01</span>
-                <div>
-                  <h3 class="font-display text-xl">Clarity</h3>
-                  <p class="text-forest-deep/70 mt-1">Users should quickly understand who the business is and what it offers.</p>
-                </div>
-              </li>
-              <li class="py-6 flex items-baseline gap-8 reveal" style="transition-delay: 80ms;">
-                <span class="eyebrow text-forest-deep/65 w-8 shrink-0">02</span>
-                <div>
-                  <h3 class="font-display text-xl">Trust</h3>
-                  <p class="text-forest-deep/70 mt-1">Good design helps create confidence before direct contact is established.</p>
-                </div>
-              </li>
-              <li class="py-6 flex items-baseline gap-8 reveal" style="transition-delay: 160ms;">
-                <span class="eyebrow text-forest-deep/65 w-8 shrink-0">03</span>
-                <div>
-                  <h3 class="font-display text-xl">Accessibility</h3>
-                  <p class="text-forest-deep/70 mt-1">Information should be easy to consume regardless of device or user needs.</p>
-                </div>
-              </li>
-              <li class="py-6 flex items-baseline gap-8 reveal" style="transition-delay: 240ms;">
-                <span class="eyebrow text-forest-deep/65 w-8 shrink-0">04</span>
-                <div>
-                  <h3 class="font-display text-xl">Simplicity</h3>
-                  <p class="text-forest-deep/70 mt-1">Reducing unnecessary complexity improves comprehension.</p>
-                </div>
-              </li>
-              <li class="py-6 flex items-baseline gap-8 reveal" style="transition-delay: 320ms;">
-                <span class="eyebrow text-forest-deep/65 w-8 shrink-0">05</span>
-                <div>
-                  <h3 class="font-display text-xl">Consistency</h3>
-                  <p class="text-forest-deep/70 mt-1">A familiar structure helps users navigate more efficiently.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 08 REFLECTION ============ -->
-  <section class="bg-forest text-cream relative overflow-hidden grain">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
-      <div class="max-w-3xl mx-auto text-center reveal">
-        <p class="eyebrow text-cream/95">08 &middot; Reflection</p>
-        <p class="font-display text-2xl md:text-4xl leading-snug mt-6">
-          &ldquo;People rarely notice good structure when it is there, but they
-          quickly notice when it is missing.&rdquo;
-        </p>
-        <div class="mt-8 text-cream/95 max-w-xl mx-auto leading-[1.8] space-y-5 text-left">
-          <p>
-            The project explored how business profiles could evolve from static
-            information pages into recognizable digital storefronts.
-          </p>
-          <p>
-            By combining structured information with visual identity components, the
-            concept aimed to help businesses communicate not only what they do, but
-            who they are.
-          </p>
-          <p>
-            The work also highlighted an interesting balance between flexibility and
-            consistency: allowing thousands of businesses to express themselves while
-            maintaining a cohesive platform experience.
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-16 md:mt-20 text-center reveal">
-        <a href="work" class="btn-field inline-flex items-center gap-2.5 bg-cream text-forest-deep font-medium px-8 py-4 rounded-full">
-          <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> Back to all work
-        </a>
-      </div>
+  <!-- ============ CASE / NEXT PROJECT ============ -->
+  <section class="case-next grain" aria-labelledby="next-heading">
+    <div class="case-wrap case-next__inner">
+      <h2 id="next-heading" class="case-label case-next__label">Next project</h2>
+      <a href="work-the-pyramid" class="case-next__link link-cta">
+        <span class="case-h2">The Pyramid</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a href="work" class="case-next__back case-meta quiet-link">
+        <svg viewBox="0 0 179.61 258.61" class="h-[0.85em] w-[0.59em] shrink-0 -scale-x-100" fill="currentColor" aria-hidden="true"><path d="M179.22,140.79l.39.39-101.19,101.19c-21.66,21.65-56.77,21.65-78.42,0l101.57-101.58L0,39.21,39.21,0l140.4,140.4-.39.39Z"/></svg> Back to all work
+      </a>
     </div>
   </section>
 

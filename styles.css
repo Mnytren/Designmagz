@@ -1561,6 +1561,16 @@ h1.font-display,
   .case-chapter__body { grid-column: 2; grid-row: 2; margin-top: 0; }
 }
 
+/* Case / Split: the chapter header's two columns (620 + 500) for content further
+   down a chapter, so the right-hand text keeps one line down the page. */
+.case-split { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+@media (min-width: 768px) {
+  .case-split {
+    grid-template-columns: minmax(0, 620px) minmax(0, 500px);
+    justify-content: space-between; align-items: baseline; column-gap: 40px;
+  }
+}
+
 /* H3 subsection inside a chapter (research, constraints, iterations…). */
 .case-sub { margin-top: 64px; }
 .case-sub > .case-label { color: var(--case-accent); }
@@ -1571,6 +1581,7 @@ h1.font-display,
 :not(.case-label) + .case-h3 { margin-top: 48px; }
 .case-label + .case-h3 { margin-top: 12px; }
 .case-h3 + * { margin-top: 12px; }
+.case-split > .case-h3 + * { margin-top: 0; }
 
 /* Pull quote inside running text: a sentence from the text, lifted out. */
 .case-quote {
