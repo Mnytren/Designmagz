@@ -6,6 +6,9 @@
 <title>Design System | Magnus Nytrøen (MAGZ)</title>
 <meta name="description" content="The MAGZ design system by Magnus Nytrøen: components, tokens and patterns built on quiet restraint.">
 <link rel="canonical" href="https://www.designmagz.dev/magz-design-system">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="author" content="Magnus Nytrøen">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -467,6 +470,18 @@ tbody tr:hover{ background:rgba(23,36,18,.025); }
 }
 .tooltip-bubble::after{ content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:5px solid transparent; border-top-color:var(--forest-deep); }
 .tooltip-wrap:hover .tooltip-bubble, .tooltip-trigger:focus-visible ~ .tooltip-bubble{ opacity:1; transform:translateX(-50%) translateY(0); }
+/* Narrow screens: hang the bubble from the trigger's right edge and let it wrap, so it never widens the page. */
+@media (max-width:640px){
+  .tooltip-bubble{ left:auto; right:-8px; width:max-content; max-width:140px; white-space:normal; transform:translateY(4px); }
+  .tooltip-bubble::after{ left:auto; right:14px; transform:none; }
+  .tooltip-wrap:hover .tooltip-bubble, .tooltip-trigger:focus-visible ~ .tooltip-bubble{ transform:translateY(0); }
+}
+/* Narrowest phones: the margin always wraps the last trigger to the left edge, so its bubble opens rightwards. */
+@media (max-width:359px){
+  .tooltip-wrap:last-child{ margin-right:50%; }
+  .tooltip-wrap:last-child .tooltip-bubble{ left:-8px; right:auto; }
+  .tooltip-wrap:last-child .tooltip-bubble::after{ left:14px; right:auto; }
+}
 
 /* ============ PROGRESS & LOADING ============ */
 .progress-track{ width:100%; height:8px; background:rgba(23,36,18,.1); border-radius:99px; overflow:hidden; }

@@ -7,7 +7,7 @@ temporary screenshots/
 *.log
 
 # Local-only notes (kept on disk, not published)
-CLAUDE (1).md
+CLAUDE.md
 
 # Unoptimised source images — the web-sized .jpg next to each is what ships
 assets/pyramid/*.png
